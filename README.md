@@ -2,7 +2,7 @@
 
 Next.js 静态站，默认英文 `/`，简体中文 `/zh-CN/`。浏览器语言不会强制跳转。导航下拉框和页脚都能切换语言，切换后不传递任何健康数据。
 
-**首次部署不需要域名。** 先用 Cloudflare Pages 提供的 `pages.dev` 地址验收。`SITE_URL` 留空时可以正常访问，页面声明 `noindex`，站点地图不列出网址。`noindex` 不能限制访问，默认的 Pages 站点可公开访问。
+**首次部署不需要域名。** 先用 Cloudflare Workers 提供的 `workers.dev` 地址验收。`SITE_URL` 留空时可以正常访问，页面声明 `noindex`，站点地图不列出网址。`noindex` 不能限制访问，公开地址仍可访问。
 
 ## 本地运行
 
@@ -23,12 +23,13 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
+npx wrangler deploy --dry-run
 npm run test:e2e
 ```
 
 浏览器测试使用独立端口 8791 并自动启停 Wrangler。使用 `CAPTURE=1 npm run test:e2e` 可额外生成 `test-results/` 下桌面和移动端中英文截图（虚构示例日期）。仅部署 `out/`。
 
-## 首次发布：GitHub → Cloudflare Pages
+## 首次发布：GitHub → Cloudflare Workers 静态资源
 
 1. 在 GitHub 创建空仓库，不要初始化 README。用 GitHub Desktop 将 `cycle-note/` 作为独立仓库发布，或在该目录执行以下命令。不要把整个 `Study/` 作为仓库。若已有仓库，请沿用原分支和远端，跳过初始化。
 
@@ -46,9 +47,11 @@ npm run test:e2e
    git push -u origin main
    ```
 
-2. 在 Cloudflare 的 **Workers & Pages → Pages** 选择连接 Git，授权并选择该仓库。生产分支 `main`，框架预设选 **None**，构建命令 `npm run build`，输出目录 `out`。若仓库根目录就是本项目，根目录设置留空；若使用多项目仓库，填 `cycle-note`。选择 Node.js 22.14 或更高版本。无需 Next.js 服务端适配器、Worker 或额外部署命令。
-3. 第一次部署时，生产和预览环境均留空 `SITE_URL`、`GOOGLE_SITE_VERIFICATION`、`ADSENSE_CLIENT_ID`。在生成的 `pages.dev` 地址上直接打开 `/`、`/zh-CN/`，刷新中文页、切换语言并拖动日期，检查 `/en/` 和不存在的路径返回 404。
+2. 在 **Workers & Pages** 打开 `cycle-note` Worker，确认已连接 GitHub 仓库，生产分支为 `main`。构建根目录使用包含 `package.json` 和 `wrangler.jsonc` 的目录（独立仓库即仓库根目录）。使用 Node.js 22.14 或更高版本，构建命令 `npm run build`，部署命令 `npx wrangler deploy`。
+3. 第一次部署时，生产和预览环境均留空 `SITE_URL`、`GOOGLE_SITE_VERIFICATION`、`ADSENSE_CLIENT_ID`。在生成的 `workers.dev` 地址上直接打开 `/`、`/zh-CN/`，刷新中文页、切换语言并拖动日期，检查 `/en/` 和不存在的路径返回 404。
 4. 验收后再绑定自定义域名，按[正式域名上线清单](./seo-launch.md)设置生产变量并重新部署。此时再验证 Search Console 和提交站点地图。
+
+`wrangler.jsonc` 必须随代码提交。Wrangler 只发布 `out/`；预检日志应显示 `Read … files from the assets directory …/out`。如果出现 `OpenNext` 或 `.next/standalone`，请检查构建的提交和根目录是否包含该配置文件。不要重新部署缺少配置的旧提交。
 
 ## 添加语言
 
@@ -71,6 +74,6 @@ npm run test:e2e
 
 - [早期技术设计](./technical-design.md) 和 [早期实施计划](./implementation-plan.md) 保留历史方案；计算规则和部署命令以本页、自动化测试及上线清单为准。
 
-技术路线：Next.js App Router + TypeScript，浏览器计算，静态导出到 Cloudflare Pages。首版不需要账号、数据库或服务端 API。
+技术路线：Next.js App Router + TypeScript，浏览器计算，通过 Cloudflare Workers Static Assets 托管静态导出。首版不需要账号、数据库或服务端 API。
 
 如果更改周期长度或展示窗口，先同步修改示例、跨月推导与验收结果。

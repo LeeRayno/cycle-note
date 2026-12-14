@@ -2,7 +2,7 @@
 
 ## 1. 绑定域名并配置生产构建
 
-在 Cloudflare Pages 绑定自定义域名，等 HTTPS 可用后，选定一个主域名（带或不带 `www` 二选一）。将其他公开入口，包括生产环境的 `pages.dev` 地址，永久重定向到主域名，保留路径，避免把 `/zh-CN/` 重定向到英文首页。
+在 Cloudflare 的 `cycle-note` Worker 上绑定自定义域名，等 HTTPS 可用后，选定一个主域名（带或不带 `www` 二选一）。将其他自有域名永久重定向到主域名，保留路径，避免把 `/zh-CN/` 重定向到英文首页。确认正式域名正常后，可关闭 `workers.dev` 入口。
 
 按 [.env.example](./.env.example) 设置以下构建变量。它们会出现在公开文件中，不要填写 API 密钥、登录凭据或用户信息。
 
@@ -12,7 +12,7 @@
 
 选择一种发布方式：
 
-- **Cloudflare Pages 连接 Git**：将项目根目录设为包含本项目 `package.json` 的目录。使用 Node.js 22.14 或以上，构建命令 `npm run build`，输出目录 `out`。只在 Production 环境填变量，Preview 留空。保存后重新构建并部署。
+- **Cloudflare Workers 连接 Git**：将根目录设为包含 `package.json` 和 `wrangler.jsonc` 的目录。使用 Node.js 22.14 或以上，构建命令 `npm run build`，部署命令 `npx wrangler deploy`。仅在正式构建中设置上述变量，保存后重新构建并部署。
 - **本地构建后直接上传**：在 `cycle-note/` 下按模板创建 `.env.production.local`，执行 `npm ci`、`npm run build`，然后只上传 `out/` 到 Pages。要重新生成不收录的预览版本，请先移除本地生产变量或将 `SITE_URL` 置空后重新构建。
 
 这是静态导出。修改环境变量、域名或验证编号后必须重新构建，不能只改运行时配置。不要把带正式配置的 `out/` 上传到公开预览站。

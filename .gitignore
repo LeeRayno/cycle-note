@@ -2,6 +2,7 @@ node_modules/
 .next/
 out/
 .wrangler/
+deploy-error.log
 .env*
 !.env.example
 .dev.vars*
