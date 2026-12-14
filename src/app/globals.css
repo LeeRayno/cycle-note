@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light;
+  --ink: #362c32;
+  --muted: #76666d;
+  --accent: #c42c5a;
+  --line: #efe6e7;
+  --paper: #fffaf8;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd, fieldset { margin: 0; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 73% 10%, #ffe6e6a6, transparent 49%),
+    linear-gradient(155deg,#fff8f4, #fff6f6 45%, #fcfaf6);
+  color: var(--ink);
+  font-family: "Avenir Next", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transition: color .16s, background-color .16s, box-shadow .16s;
+}
+button:disabled { opacity: .38; cursor: default; }
+button:enabled:hover { color: var(--accent); }
+:focus-visible, label:has(input:focus-visible) { outline: 3px solid #b32956; outline-offset: 3px; }
+svg { flex: none; stroke-width: 1.8; }
+main { width: min(1088px, 92%); margin-inline: auto; padding: 0 0 32px; }
+header, .brand, .privacy, .warning { display: flex; align-items: center; }
+header { gap: 16px; height: 84px; }
+.brand {
+  margin-right: auto;
+  gap: 10px;
+  color: #482e39;
+  font: 600 27px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -1.2px;
+}
+.brand::before { content: ""; width: 34px; height: 34px; background: url("/icon.svg") center / contain no-repeat; }
+.privacy, .guide, .warning { color: var(--muted); font-size: 14px; gap: 7px; }
+.language, .guide {
+  font-weight: 500;
+  padding: 10px 16px;
+  border: 1px solid #ecdde0;
+  border-radius: 24px;
+  background: #ffffff94;
+  color: #5e454e;
+}
+.language { display: flex; position: relative; align-items: center; min-width: 0; max-width: 38%; padding: 0; }
+.language select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  padding: 10px 30px 10px 35px;
+  background: transparent;
+  border: none;
+  border-radius: inherit;
+  color: inherit;
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.language svg { position: absolute; pointer-events: none; }
+.language svg:first-child { left: 12px; }
+.language svg:last-child { right: 10px; }
+.intro {
+  background: url("/cosmos.svg") right 1% bottom / auto 100% no-repeat;
+  padding: 34px 0 44px 6px;
+}
+h1 { font-size: clamp(32px, 4vw, 44px); letter-spacing: .025em; line-height: 1.35; font-weight: 700; }
+.intro p { color: var(--muted); margin-top: 12px; font-size: 16px; }
+.intro:not(:lang(zh)) { background-size: 42% auto; overflow-wrap: anywhere; }
+.intro:not(:lang(zh)) h1 { max-width: 59%; letter-spacing: -.035em; font-size: clamp(27px, 3.3vw, 42px); line-height: 1.15; }
+.intro:not(:lang(zh)) p { max-width: min(53%, 470px); line-height: 1.55; }
+.warning { margin: 22px auto 0; justify-content: center; font-size: 13px; line-height: 1.75; align-items: flex-start; }
+.warning svg { margin-top: 3px; }
+.learn { max-width: 800px; margin: 60px auto 32px; line-height: 1.65; }
+.learn h2 { margin-bottom: 14px; font-size: clamp(21px, 3vw, 26px); }
+.learn details { border-bottom: 1px solid #e6d9dc; }
+.learn summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.learn summary::-webkit-details-marker { display: none; }
+.learn summary::after { content: "+"; color: var(--accent); font-size: 20px; }
+.learn details[open] summary::after { content: "−"; }
+.learn p { color: #67575e; margin: 0 0 18px; font-size: 15px; }
+.learn .reference { font-size: 13px; margin-top: 18px; }
+main a { color: #a92049; text-underline-offset: 3px; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; font-size: 14px; }
+footer a[aria-current] { color: var(--muted); text-decoration: none; }
+dialog {
+  width: min(440px,90%);
+  border: none;
+  padding: 30px;
+  border-radius: 24px;
+  color: var(--ink);
+  box-shadow: 0 22px 100px #41182326;
+}
+dialog::backdrop { background: #36132247; backdrop-filter: blur(4px); }
+dialog form { float: right; }
+dialog button { width: 32px; height: 32px; }
+dialog h2 { font-size: 21px; }
+dialog h3 { margin: 24px 0 6px; font-size: 16px; }
+dialog p { font-size: 14px; line-height: 1.8; color: var(--muted); }
+dialog > p:last-child { margin-top: 20px; color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 850px) {
+  .intro { background-size: 54% auto; background-position: right -40px bottom; }
+  .privacy { display: none; }
+}
+@media (max-width: 680px) {
+  header { height: 68px; }
+  .brand { font-size: 23px; gap: 7px; }
+  .brand::before { width: 29px; height: 29px; }
+  .guide { padding: 8px 12px; font-size: 13px; }
+  header { gap: 8px; }
+  .intro { padding: 24px 0 24px 2px; background-size: 230px auto; background-position: right bottom; }
+  h1 { font-size: 28px; }
+  .intro p { font-size: 13px; margin-top: 10px; }
+  .warning { font-size: 12px; margin: 16px 6px 0; }
+  .learn { margin: 40px 6px 24px; }
+  .learn summary, .learn p { font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .intro { background-size: calc(100% - 192px) auto; background-position: right -6px bottom; }
+  .intro p { max-width: 185px; line-height: 1.6; text-wrap: balance; }
+  .intro:not(:lang(zh)) h1 { max-width: 92%; font-size: 26px; text-wrap: balance; }
+  .intro:not(:lang(zh)) p { max-width: 58%; text-wrap: pretty; }
+  .guide span { display: none; }
+  .guide { padding: 0; width: 36px; height: 36px; flex: none; }
+  .language select { font-size: 13px; padding: 8px 24px 8px 28px; }
+  .language svg:first-child { left: 7px; }
+  .language svg:last-child { right: 6px; }
+}
+@media (max-width: 365px) {
+  h1 { font-size: 24px; }
+  .intro { background-size: calc(100% - 166px) auto; }
+  .intro p { max-width: 158px; }
+  .brand { font-size: 20px; gap: 4px; }
+  .brand::before { width: 24px; height: 24px; }
+  .language svg:first-child { display: none; }
+  .language select { padding-left: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,72 @@
+{
+  "locale": "en",
+  "ogLocale": "en_US",
+  "language": "Language",
+  "languageName": "English",
+  "seo": {
+    "title": "Period & Ovulation Calculator | Cycle Note",
+    "description": "Select a period start date to estimate when ovulation may have occurred before it. Explore the calendar and adjust period length, with no account or saved history.",
+    "keywords": ["period calculator", "ovulation calculator", "menstrual calendar", "period length", "ovulation before a period"]
+  },
+  "title": "Period & Ovulation Calculator",
+  "intro": "Choose a period start date to estimate when you may have ovulated before it.",
+  "privacy": "Calculated on this device. No history saved.",
+  "warning": "Ovulation can occur earlier or later. Pregnancy is possible outside the red dates. Do not use this calendar for birth control.",
+  "guide": {
+    "open": "How to use",
+    "close": "Close guide",
+    "title": "Using the calendar",
+    "steps": [
+      { "title": "Choose the first day of your period", "text": "Tap any date on the scale to set your period start. You can also drag the pink marker or use its arrows to move one day at a time. Press Esc to cancel a drag." },
+      { "title": "Set your period length", "text": "Use − and + to select 1 to 10 days. This changes the pink band, not the ovulation estimate." },
+      { "title": "Read the calendar", "text": "Drag the scale to browse without changing your date. The red marker is read-only. It shows an estimate 14 days before your period. The red band includes the five days before that estimate, the day itself and the four days after." }
+    ],
+    "note": "Not for contraception. Refreshing the page or switching languages resets your entries."
+  },
+  "calculator": {
+    "region": "Period settings and estimates",
+    "noScript": "Enable JavaScript to calculate dates on your device.",
+    "start": "Period start",
+    "example": "Example",
+    "previous": "Previous day",
+    "next": "Next day",
+    "choose": "Choose period start date",
+    "length": "Period length",
+    "decrease": "Decrease period length",
+    "increase": "Increase period length",
+    "ovulation": "Est. ovulation",
+    "reset": "Reset",
+    "invalid": "Choose a valid date. Your previous start date is unchanged.",
+    "period": "Period",
+    "fertile": "Estimated risk window",
+    "other": "Other dates",
+    "separator": ", ",
+    "risk": "Red marks an estimated window when pregnancy may be more likely.",
+    "outside": "Gray is outside the estimate",
+    "browse": "Drag the scale to browse. ",
+    "adjust": "Tap a date or drag the pink marker to set your period start.",
+    "showPeriod": "View period",
+    "showOvulation": "View ovulation",
+    "ruler": "Calendar scale",
+    "earlier": "Move period start one day earlier",
+    "later": "Move period start one day later",
+    "bracketShort": "−5 to +4 days",
+    "bracket": "5 days before + ovulation + 4 days after",
+    "formula": "Estimated ovulation = period start − 14 days",
+    "window": "Red band: ",
+    "offset": "5 days before to 4 days after",
+    "total": " the estimate (10 days in all)"
+  },
+  "learn": {
+    "title": "Understanding your results",
+    "items": [
+      { "title": "How is the ovulation date calculated?", "text": "Cycle Note counts back 14 calendar days from the first day of the period you select. For example, if your period began on December 15, the estimated ovulation date is December 1. The tool looks back from a period, not ahead to the next cycle." },
+      { "title": "Why does the red band span 10 days?", "text": "The calendar highlights five days before the estimate through four days after it. In the December 15 example, that means November 26 through December 5. This display rule is not a measured fertile window. It does not mean you are equally fertile on all ten days." },
+      { "title": "Can this calendar identify safe days?", "text": "No. Even with regular periods, ovulation can shift. Green means other dates, not zero pregnancy risk. If your cycles are irregular or you need contraception advice, talk to a healthcare professional." },
+      { "title": "Is period length the same as cycle length?", "text": "Period length is the number of days you bleed. Cycle length is the interval between the first days of consecutive periods. Setting a seven-day period beginning December 15 colors December 15–21 pink; it does not change the estimated ovulation date." },
+      { "title": "What happens to my dates?", "text": "Dates are calculated in this page’s memory. They are not sent to our servers, put in links or saved to browser storage. Reloading or changing language clears your entries. Hosting providers may process standard request logs when serving the site." }
+    ],
+    "source": "Further reading on variability in ovulation:",
+    "reference": "American Society for Reproductive Medicine"
+  }
+}

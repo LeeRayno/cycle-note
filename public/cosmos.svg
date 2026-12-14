@@ -1,0 +1,52 @@
+<svg viewBox="0 0 520 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="petal" x1=".3" x2=".62" y1="0" y2="1">
+      <stop stop-color="#ffbdc9"/><stop offset=".43" stop-color="#ffa4b6"/><stop offset="1" stop-color="#e54d78"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".7" y2="1">
+      <stop stop-color="#b8c699"/><stop offset="1" stop-color="#789879"/>
+    </linearGradient>
+    <g id="p">
+      <path fill="url(#petal)" d="M0 2C-8-10-32-41-21-58Q-17-63-11-59Q-5-69 2-62Q13-69 15-59Q28-62 25-47C23-29 8-8 0 2Z"/>
+      <path stroke="#ffe1dc" stroke-width=".9" opacity=".58" d="M0-6Q-12-32-10-54M0-9Q2-37 4-51M2-8Q13-31 17-47M-4-12Q-16-30-19-46"/>
+    </g>
+    <g id="flower">
+      <use href="#p" transform="rotate(-8) scale(.94 1.03)"/>
+      <use href="#p" transform="rotate(80) scale(1 .93)"/>
+      <use href="#p" transform="rotate(170) scale(1.03 1)"/>
+      <use href="#p" transform="rotate(257) scale(1 .96)"/>
+      <use href="#p" transform="rotate(36) scale(.98 .94)"/>
+      <use href="#p" transform="rotate(123) scale(1.04 1.02)"/>
+      <use href="#p" transform="rotate(214) scale(1 .95)"/>
+      <use href="#p" transform="rotate(302) scale(1.1 1.06)"/>
+      <circle r="13" fill="#de7154"/>
+      <circle r="11" fill="#ffc259"/>
+      <path d="M0-13L6-10 12-6 13 1 9 8 4 13 -4 12 -10 8 -14 2 -12-5 -6-11Z" stroke="#ffde83" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 5.4"/>
+      <path d="M1-7L7-4 6 4 0 8 -7 4 -7-3Z" stroke="#ad573c" stroke-width="2.7" stroke-linecap="round" stroke-dasharray=".1 4"/>
+      <path d="M-3-2L2-3 4 1 0 4 -3 2Z" fill="#ffe89e"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q35-22 88-14" stroke="#879d75" stroke-width="1.6"/>
+      <path fill="url(#leaf)" d="M9-5Q21-35 49-38Q41-19 9-5M25-11Q49-9 60 9Q39 8 25-11M47-15Q69-41 87-34Q74-18 47-15M69-15Q93-24 113-8Q92-3 69-15"/>
+    </g>
+    <path id="spark" fill="#eea64d" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"/>
+  </defs>
+  <path d="M8 138C76 135 76 72 42 93S86 149 147 95" stroke="#e9999e" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 6"/>
+  <path d="M218 206Q209 135 151 118M290 197Q264 161 294 79M315 206Q348 151 415 126M249 188Q202 110 202 52M322 194Q378 129 385 83" stroke="#869e76" stroke-width="2.3"/>
+  <use href="#sprig" transform="translate(203 162) rotate(198) scale(.79 -.79)"/>
+  <use href="#sprig" transform="translate(260 195) rotate(215) scale(.89 1)"/>
+  <use href="#sprig" transform="translate(307 192) rotate(-47) scale(1.06)"/>
+  <use href="#sprig" transform="translate(364 153) rotate(17) scale(1 .89)"/>
+  <use href="#sprig" transform="translate(281 187) rotate(-87) scale(.73 -.73)"/>
+  <use href="#sprig" transform="translate(213 111) rotate(-69) scale(.57)"/>
+  <use href="#sprig" transform="translate(213 182) rotate(187) scale(1 -.8)"/>
+  <path fill="#f88aa1" d="M202 64Q179 53 187 32Q208 32 202 64M385 87Q378 62 397 59Q402 76 385 87"/>
+  <path fill="#859f7c" d="M203 67Q191 66 187 52L200 60L205 48Q208 60 203 67M384 92L380 76L386 82L398 77Q395 87 384 92"/>
+  <use href="#flower" transform="translate(150 112) rotate(-28) scale(.7 .54)"/>
+  <use href="#flower" opacity=".78" transform="translate(420 123) rotate(23) scale(.78 .61)"/>
+  <use href="#flower" transform="translate(291 84) rotate(13) scale(1.11 .97)"/>
+  <use href="#spark" transform="translate(97 68)"/>
+  <use href="#spark" transform="translate(369 31) scale(.75)"/>
+  <use href="#spark" transform="translate(470 72) scale(.82)"/>
+  <path fill="#f9a4b5" d="M40 60Q26 45 14 54Q19 65 40 60M127 28Q140 43 139 55Q117 49 127 28M448 46Q449 23 468 28Q467 41 448 46"/>
+</svg>
