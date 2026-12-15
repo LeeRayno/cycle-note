@@ -37,12 +37,14 @@ header, .brand, .privacy, .warning { display: flex; align-items: center; }
 header { gap: 16px; height: 84px; }
 .brand {
   margin-right: auto;
+  flex: none;
+  white-space: nowrap;
   gap: 10px;
   color: #482e39;
   font: 600 27px/1 Georgia, "Times New Roman", serif;
   letter-spacing: -1.2px;
 }
-.brand::before { content: ""; width: 34px; height: 34px; background: url("/icon.svg") center / contain no-repeat; }
+.brand::before { content: ""; flex: none; width: 34px; height: 34px; background: url("/icon.svg") center / contain no-repeat; }
 .privacy, .guide, .warning { color: var(--muted); font-size: 14px; gap: 7px; }
 .language, .guide {
   font-weight: 500;
@@ -137,24 +139,26 @@ dialog > p:last-child { margin-top: 20px; color: var(--accent); }
   .learn summary, .learn p { font-size: 14px; }
 }
 @media (max-width: 480px) {
+  .brand { font-size: clamp(18px, 5vw, 23px); gap: 5px; letter-spacing: -.8px; }
+  .brand::before { width: 25px; height: 25px; }
   .intro { background-size: calc(100% - 192px) auto; background-position: right -6px bottom; }
   .intro p { max-width: 185px; line-height: 1.6; text-wrap: balance; }
   .intro:not(:lang(zh)) h1 { max-width: 92%; font-size: 26px; text-wrap: balance; }
   .intro:not(:lang(zh)) p { max-width: 58%; text-wrap: pretty; }
   .guide span { display: none; }
   .guide { padding: 0; width: 36px; height: 36px; flex: none; }
-  .language select { font-size: 13px; padding: 8px 24px 8px 28px; }
-  .language svg:first-child { left: 7px; }
+  .language { max-width: 44%; }
+  .language select { font-size: 13px; padding: 8px 24px 8px 10px; }
+  .language svg:first-child { display: none; }
   .language svg:last-child { right: 6px; }
 }
 @media (max-width: 365px) {
   h1 { font-size: 24px; }
   .intro { background-size: calc(100% - 166px) auto; }
   .intro p { max-width: 158px; }
-  .brand { font-size: 20px; gap: 4px; }
-  .brand::before { width: 24px; height: 24px; }
-  .language svg:first-child { display: none; }
-  .language select { padding-left: 10px; }
+  .brand { width: min-content; white-space: normal; gap: 6px; }
+  .brand::before { width: 28px; height: 28px; }
+  .language select { font-size: 12px; padding-inline: 6px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

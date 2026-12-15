@@ -1,0 +1,72 @@
+{
+  "locale": "id",
+  "ogLocale": "id_ID",
+  "language": "Bahasa",
+  "languageName": "Bahasa Indonesia",
+  "seo": {
+    "title": "Kalkulator Menstruasi dan Masa Subur – Cycle Calculator",
+    "description": "Pilih tanggal mulai haid untuk memperkirakan tanggal ovulasi sebelumnya. Lihat kalender dan atur lama haid tanpa akun. Riwayat tidak disimpan.",
+    "keywords": ["kalkulator haid", "kalkulator ovulasi", "kalender menstruasi", "lama haid", "ovulasi sebelum haid"]
+  },
+  "title": "Kalkulator Menstruasi dan Ovulasi",
+  "intro": "Pilih tanggal mulai haid untuk memperkirakan kapan Anda mengalami ovulasi sebelum haid tersebut.",
+  "privacy": "Perhitungan dilakukan di perangkat ini. Riwayat tidak disimpan.",
+  "warning": "Ovulasi bisa terjadi lebih awal atau lebih lambat. Anda tetap bisa hamil pada hari yang tidak ditandai dengan warna merah. Jangan gunakan kalender ini sebagai metode kontrasepsi.",
+  "guide": {
+    "open": "Cara pakai",
+    "close": "Tutup panduan",
+    "title": "Cara menggunakan kalender",
+    "steps": [
+      { "title": "Pilih hari pertama haid", "text": "Ketuk tanggal pada skala atau seret penanda merah muda untuk menentukan tanggal mulai haid. Gunakan tombol panah di sisi penanda untuk menggeser tanggal satu hari setiap kali ditekan. Saat menyeret penanda, tekan Esc untuk membatalkan perubahan." },
+      { "title": "Atur lama haid", "text": "Gunakan tombol − dan + untuk memilih lama haid dari 1 hingga 10 hari. Pengaturan ini hanya mengubah panjang pita merah muda. Perkiraan tanggal ovulasi tetap sama." },
+      { "title": "Baca kalender", "text": "Geser skala untuk melihat tanggal lain tanpa mengubah tanggal pilihan Anda. Penanda merah tidak bisa digeser. Penanda ini menunjukkan perkiraan tanggal ovulasi, yaitu 14 hari sebelum haid dimulai. Pita merah mencakup lima hari sebelum tanggal perkiraan, hari itu sendiri, dan empat hari sesudahnya." }
+    ],
+    "note": "Jangan gunakan kalender ini sebagai metode kontrasepsi. Jika Anda memuat ulang halaman atau mengganti bahasa, data yang Anda masukkan akan dihapus."
+  },
+  "calculator": {
+    "region": "Pengaturan haid dan perkiraan ovulasi",
+    "noScript": "Aktifkan JavaScript untuk menghitung tanggal di perangkat Anda.",
+    "start": "Awal haid",
+    "example": "Contoh",
+    "previous": "Hari sebelumnya",
+    "next": "Hari berikutnya",
+    "choose": "Pilih tanggal mulai haid",
+    "length": "Lama haid",
+    "decrease": "Kurangi jumlah hari haid",
+    "increase": "Tambah jumlah hari haid",
+    "ovulation": "≈ Ovulasi",
+    "reset": "Atur ulang",
+    "invalid": "Pilih tanggal yang valid. Tanggal mulai haid yang Anda pilih sebelumnya tidak berubah.",
+    "period": "Haid",
+    "fertile": "Estimasi masa berisiko",
+    "other": "Tanggal lain",
+    "separator": ", ",
+    "risk": "Warna merah menandai rentang waktu saat peluang hamil diperkirakan lebih tinggi.",
+    "outside": "Abu-abu: di luar rentang perkiraan",
+    "browse": "Geser skala untuk melihat tanggal lain. ",
+    "adjust": "Ketuk tanggal atau seret penanda merah muda untuk mengatur tanggal mulai haid.",
+    "showPeriod": "Lihat haid",
+    "showOvulation": "Lihat ovulasi",
+    "ruler": "Skala kalender",
+    "earlier": "Pilih tanggal mulai haid satu hari lebih awal",
+    "later": "Pilih tanggal mulai haid satu hari lebih lambat",
+    "bracketShort": "−5 s.d. +4 hari",
+    "bracket": "−5 hari · ovulasi · +4 hari",
+    "formula": "Estimasi ovulasi = tanggal mulai haid − 14 hari",
+    "window": "Pita merah: ",
+    "offset": "5 hari sebelum hingga 4 hari setelah",
+    "total": " perkiraan tanggal ovulasi (total 10 hari)"
+  },
+  "learn": {
+    "title": "Memahami hasil perhitungan",
+    "items": [
+      { "title": "Bagaimana cara menghitung perkiraan tanggal ovulasi?", "text": "Cycle Calculator menghitung mundur 14 hari kalender dari hari pertama haid yang Anda pilih. Misalnya, jika haid Anda dimulai pada 15 Desember, ovulasi diperkirakan terjadi pada 1 Desember. Kalkulator ini memperkirakan kapan ovulasi terjadi sebelum haid tersebut, bukan memprediksi ovulasi pada siklus berikutnya." },
+      { "title": "Mengapa pita merah mencakup 10 hari?", "text": "Kalender menandai rentang waktu dari lima hari sebelum perkiraan tanggal ovulasi hingga empat hari setelahnya. Pada contoh haid yang dimulai tanggal 15 Desember, pita merah mencakup tanggal 26 November hingga 5 Desember. Rentang ini hanya digunakan untuk tampilan kalender, bukan hasil pengukuran masa subur Anda. Tingkat kesuburan Anda belum tentu sama pada kesepuluh hari tersebut." },
+      { "title": "Apakah kalender ini bisa menentukan hari yang aman untuk menghindari kehamilan?", "text": "Tidak. Waktu ovulasi bisa berubah meskipun haid Anda teratur. Warna hijau menandai tanggal lain, bukan berarti tidak ada risiko kehamilan. Jika siklus haid Anda tidak teratur atau Anda memerlukan saran tentang kontrasepsi, konsultasikan dengan tenaga kesehatan." },
+      { "title": "Apakah lama haid sama dengan panjang siklus haid?", "text": "Lama haid adalah jumlah hari Anda mengalami perdarahan menstruasi. Panjang siklus adalah jarak antara hari pertama haid dan hari pertama haid berikutnya. Jika Anda mengatur lama haid tujuh hari mulai 15 Desember, tanggal 15–21 Desember akan ditandai dengan warna merah muda. Perkiraan tanggal ovulasi tidak berubah." },
+      { "title": "Apa yang terjadi dengan tanggal yang saya masukkan?", "text": "Semua perhitungan tanggal dilakukan di memori halaman ini. Tanggal Anda tidak dikirim ke server kami, disertakan dalam tautan, atau disimpan di penyimpanan browser. Data yang Anda masukkan akan dihapus saat Anda memuat ulang halaman atau mengganti bahasa. Penyedia layanan hosting mungkin memproses log permintaan standar saat Anda mengakses situs ini." }
+    ],
+    "source": "Bacaan lebih lanjut tentang variasi waktu ovulasi:",
+    "reference": "American Society for Reproductive Medicine"
+  }
+}

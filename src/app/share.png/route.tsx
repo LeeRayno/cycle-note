@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { brandName } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -9,14 +10,14 @@ export function GET() {
       width: "100%", height: "100%", display: "flex", flexDirection: "column",
       alignItems: "center", justifyContent: "center", background: "#fff5f5", color: "#482e39",
     }}>
-      <div style={{ display: "flex", alignItems: "center", fontSize: 123, letterSpacing: -6 }}>
-        <svg width="132" height="132" viewBox="0 0 40 40" style={{ marginRight: 26 }}>
+      <div style={{ display: "flex", alignItems: "center", fontSize: 102, letterSpacing: -4 }}>
+        <svg width="112" height="112" viewBox="0 0 40 40" style={{ marginRight: 24 }}>
           {[0, 60, 120, 180, 240, 300].map(angle => (
             <ellipse key={angle} cx="20" cy="11" rx="6" ry="10" fill="#ec537d" transform={`rotate(${angle} 20 20)`} />
           ))}
           <circle cx="20" cy="20" r="5" fill="#fff4db" />
         </svg>
-        Cycle Note
+        {brandName}
       </div>
       <div style={{ display: "flex", alignItems: "flex-end", marginTop: 45 }}>
         {Array.from({ length: 28 }, (_, i) => (

@@ -7,7 +7,14 @@ const messages: Record<string, Messages> = Object.fromEntries(locales.map(locale
   locale, JSON.parse(readFileSync(`locales/${locale}.json`, "utf8")),
 ]));
 
+const preview = process.env.SEO_NOINDEX === "1" ||
+  (process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main");
+const origin = process.env.SITE_URL?.trim() ? new URL(process.env.SITE_URL).origin : null;
+const base = !origin || origin === "https://cycle-calc.com" ? "https://www.cycle-calc.com" : origin;
+const brand = "Cycle Calculator";
+
 test("English is the default and language links retain no health data", async ({ page }, info) => {
+  test.setTimeout(90_000);
   await page.clock.setFixedTime(new Date("2026-12-14T00:00:00Z"));
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -22,9 +29,9 @@ test("English is the default and language links retain no health data", async ({
     await page.getByRole("combobox", { name: "Language" }).selectOption({ label: t.languageName });
     await expect(page).toHaveURL(localePath(locale));
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
-    await expect(page.getByLabel(t.calculator.choose)).toHaveValue("2026-12-15");
+    await expect(page.getByLabel(t.calculator.choose, { exact: true })).toHaveValue("2026-12-15");
     if (locale === "zh-CN") await expect(page.getByRole("slider")).toHaveAttribute("aria-valuetext", "2026年12月15日");
-    await page.getByLabel(t.calculator.later).click();
+    await page.getByLabel(t.calculator.later, { exact: true }).click();
     await expect(page.locator("time")).toHaveAttribute("datetime", "2026-12-02");
     await page.getByRole("combobox", { name: t.language }).selectOption({ label: "English" });
     await expect(page).toHaveURL("/");
@@ -36,6 +43,35 @@ test("English is the default and language links retain no health data", async ({
 test("unknown locales and duplicate English paths are absent from the export", async ({ request }) => {
   for (const path of ["/en/", "/not-a-locale/"]) {
     expect((await request.get(path)).status()).toBe(404);
+  }
+});
+
+test("localized controls and calendar markers fit narrow screens", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.setFixedTime(new Date("2026-12-14T00:00:00Z"));
+  for (const locale of locales) {
+    await page.goto(localePath(locale));
+    await page.getByRole("slider").waitFor();
+    for (const width of [320, 390, 768, 900]) {
+      await page.setViewportSize({ width, height: 900 });
+      const issues = await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+        const problems: string[] = [];
+        if (document.documentElement.scrollWidth > innerWidth) problems.push("page overflow");
+        if (box("header .brand").right > box("header select").left) problems.push("brand overlap");
+        if (box("header select").width < 84) problems.push("language picker too narrow");
+        if (box("fieldset small").right > box("fieldset > button").left) problems.push("reset overlap");
+        const view = box("[data-scrollable]");
+        const marker = box("time");
+        if (marker.left < view.left - 1) problems.push("ovulation clipped");
+        if (marker.right > box('[role="slider"]').left - 32) problems.push("markers overlap");
+        if (box("[data-band=fertile]").right > view.right + 1) problems.push("red band clipped");
+        return problems;
+      });
+      expect.soft(issues, `${locale} at ${width}px`).toEqual([]);
+    }
   }
 });
 
@@ -59,6 +95,10 @@ test.describe("static search metadata", () => {
       const t = messages[locale];
       await page.goto(localePath(locale));
       await expect(page).toHaveTitle(t.seo.title);
+      expect(t.seo.title.endsWith(` – ${brand}`)).toBe(true);
+      await expect(page.locator("header .brand")).toHaveText(brand);
+      await expect(page.locator('meta[name="application-name"]')).toHaveAttribute("content", brand);
+      await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", brand);
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(t.title);
       await expect(page.locator("meta[name=description]")).toHaveAttribute("content", t.seo.description);
@@ -68,38 +108,54 @@ test.describe("static search metadata", () => {
       await expect(page.locator("footer a[hreflang]")).toHaveCount(locales.length);
       await expect(page.locator("footer a[aria-current]")).toHaveAttribute("href", localePath(locale));
       await expect(page.locator("meta[name='twitter:title']")).toHaveAttribute("content", t.seo.title);
-      await expect(page.locator("details")).toHaveCount(t.learn.items.length);
+      const faq = page.locator("#faq");
+      await expect(faq.locator("details")).toHaveCount(t.learn.items.length);
+      const questions = await faq.locator("details summary").allTextContents();
+      const answers = await faq.locator("details p").allTextContents();
       const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
       expect(schema).toMatchObject({
-        "@type": "WebPage", inLanguage: locale, mainEntity: { "@type": "WebApplication", inLanguage: locale },
-        isPartOf: { inLanguage: locales },
+        "@type": "WebPage", name: t.seo.title, inLanguage: locale,
+        mainEntity: { "@type": "WebApplication", name: brand, alternateName: t.title, inLanguage: locale },
+        isPartOf: { name: brand, inLanguage: locales },
+        hasPart: {
+          "@type": "FAQPage", inLanguage: locale, name: await faq.locator("h2").textContent(),
+          mainEntity: questions.map((name, index) => ({
+            "@type": "Question", name,
+            acceptedAnswer: { "@type": "Answer", text: answers[index] },
+          })),
+        },
       });
       const robots = await (await request.get("/robots.txt")).text();
       const xml = await (await request.get("/sitemap.xml")).text();
       const ads = await (await request.get("/ads.txt")).text();
       const canonical = page.locator('link[rel="canonical"]');
-      const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : null;
-      if (!origin && !await canonical.count()) {
+      if (preview) {
+        await expect(canonical).toHaveCount(0);
+        expect(schema.hasPart["@id"]).toBeUndefined();
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
         expect(xml).not.toContain("<loc>");
         expect(robots).not.toContain("Sitemap:");
         expect(ads).not.toContain("pub-");
         return;
       }
-      const base = origin ?? new URL((await canonical.getAttribute("href"))!).origin;
       const url = base + localePath(locale);
       await expect(canonical).toHaveAttribute("href", url);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index,/);
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url);
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", `${base}/share.png`);
       expect(schema.url).toBe(url);
+      expect(schema.mainEntity.url).toBe(url);
+      expect(schema.isPartOf.url).toBe(`${base}/`);
+      expect(schema.hasPart["@id"]).toBe(`${url}#faq`);
       expect(robots).toContain(`Sitemap: ${base}/sitemap.xml`);
-      expect(xml).toContain(`<loc>${url}</loc>`);
-      expect(xml.match(/<loc>/g)).toHaveLength(locales.length);
+      const entries = xml.split("<url>").slice(1).map(entry => entry.split("</url>")[0]);
+      expect(entries).toHaveLength(locales.length);
+      const entry = entries.find(entry => entry.includes(`<loc>${url}</loc>`));
+      await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(locales.length + 1);
       for (const lang of [...locales, "x-default"]) {
         const path = lang === "x-default" ? "/" : localePath(lang);
         await expect(page.locator(`link[hreflang="${lang}"]`)).toHaveAttribute("href", base + path);
-        expect(xml.split(`hreflang="${lang}"`)).toHaveLength(locales.length + 1);
+        expect(entry).toContain(`hreflang="${lang}" href="${base + path}"`);
       }
       const token = process.env.GOOGLE_SITE_VERIFICATION;
       if (token) await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute("content", token);

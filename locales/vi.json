@@ -1,0 +1,72 @@
+{
+  "locale": "vi",
+  "ogLocale": "vi_VN",
+  "language": "Ngôn ngữ",
+  "languageName": "Tiếng Việt",
+  "seo": {
+    "title": "Tính ngày hành kinh và ngày rụng trứng – Cycle Calculator",
+    "description": "Chọn ngày đầu kỳ kinh để ước tính ngày rụng trứng trước kỳ kinh đó. Xem lịch và điều chỉnh số ngày hành kinh. Không cần tài khoản, không lưu lịch sử.",
+    "keywords": ["tính ngày hành kinh", "tính ngày rụng trứng", "lịch kinh nguyệt", "số ngày hành kinh", "tính ngược ngày rụng trứng trước kỳ kinh"]
+  },
+  "title": "Tính ngày hành kinh và ngày rụng trứng",
+  "intro": "Chọn ngày đầu kỳ kinh để ước tính ngày rụng trứng trước kỳ kinh đó.",
+  "privacy": "Tính toán trên thiết bị này. Không lưu lịch sử.",
+  "warning": "Bạn có thể rụng trứng sớm hoặc muộn hơn ước tính. Bạn vẫn có thể mang thai vào những ngày không được tô đỏ. Không dùng lịch này để tránh thai.",
+  "guide": {
+    "open": "Hướng dẫn",
+    "close": "Đóng hướng dẫn",
+    "title": "Cách sử dụng lịch",
+    "steps": [
+      { "title": "Chọn ngày đầu kỳ kinh", "text": "Chạm vào một ngày bất kỳ trên thước thời gian để chọn làm ngày đầu kỳ kinh. Bạn cũng có thể kéo mốc màu hồng hoặc dùng các mũi tên hai bên để dịch từng ngày. Nhấn Esc để hủy thao tác kéo." },
+      { "title": "Chọn số ngày hành kinh", "text": "Dùng nút − và + để chọn từ 1 đến 10 ngày. Thao tác này chỉ thay đổi độ dài dải màu hồng, không làm thay đổi ngày rụng trứng ước tính." },
+      { "title": "Xem kết quả trên lịch", "text": "Kéo thước để xem các ngày khác mà không thay đổi ngày đã chọn. Bạn không thể tự di chuyển mốc màu đỏ. Mốc này cho biết ngày rụng trứng ước tính, tức 14 ngày trước ngày đầu kỳ kinh. Dải màu đỏ bao gồm 5 ngày trước ngày ước tính, chính ngày đó và 4 ngày sau." }
+    ],
+    "note": "Không dùng kết quả này để tránh thai. Tải lại trang hoặc đổi ngôn ngữ sẽ xóa dữ liệu bạn đã nhập."
+  },
+  "calculator": {
+    "region": "Thiết lập kỳ kinh và xem kết quả ước tính",
+    "noScript": "Bật JavaScript để tính ngày trên thiết bị này.",
+    "start": "Ngày đầu kỳ kinh",
+    "example": "Ví dụ",
+    "previous": "Ngày trước",
+    "next": "Ngày sau",
+    "choose": "Chọn ngày đầu kỳ kinh",
+    "length": "Số ngày có kinh",
+    "decrease": "Giảm số ngày hành kinh",
+    "increase": "Tăng số ngày hành kinh",
+    "ovulation": "≈ Rụng trứng",
+    "reset": "Đặt lại",
+    "invalid": "Vui lòng chọn ngày hợp lệ. Ngày đầu kỳ kinh đã chọn vẫn được giữ nguyên.",
+    "period": "Kỳ kinh",
+    "fertile": "Dễ thụ thai (ước tính)",
+    "other": "Các ngày khác",
+    "separator": ", ",
+    "risk": "Màu đỏ đánh dấu những ngày bạn có thể dễ mang thai hơn theo ước tính.",
+    "outside": "Màu xám nằm ngoài khoảng ước tính",
+    "browse": "Kéo thước để xem các ngày khác. ",
+    "adjust": "Chạm vào một ngày hoặc kéo mốc màu hồng để chọn ngày đầu kỳ kinh.",
+    "showPeriod": "Xem kỳ kinh",
+    "showOvulation": "Xem ngày rụng trứng",
+    "ruler": "Thước thời gian trên lịch",
+    "earlier": "Chuyển ngày đầu kỳ kinh về trước một ngày",
+    "later": "Chuyển ngày đầu kỳ kinh về sau một ngày",
+    "bracketShort": "−5 đến +4 ngày",
+    "bracket": "−5 ngày · Rụng trứng · +4 ngày",
+    "formula": "Ngày rụng trứng ước tính = ngày đầu kỳ kinh − 14 ngày",
+    "window": "Dải đỏ: ",
+    "offset": "từ 5 ngày trước đến 4 ngày sau",
+    "total": " ngày rụng trứng ước tính (tổng cộng 10 ngày)"
+  },
+  "learn": {
+    "title": "Hiểu kết quả ước tính",
+    "items": [
+      { "title": "Ngày rụng trứng được tính như thế nào?", "text": "Cycle Calculator đếm lùi 14 ngày theo lịch từ ngày đầu kỳ kinh bạn chọn. Ví dụ, nếu kỳ kinh bắt đầu vào ngày 15 tháng 12 thì ngày rụng trứng ước tính là ngày 1 tháng 12. Công cụ này tính ngược để ước tính ngày rụng trứng trước kỳ kinh đó, không dự đoán ngày rụng trứng của chu kỳ tiếp theo." },
+      { "title": "Vì sao dải màu đỏ kéo dài 10 ngày?", "text": "Lịch tô đỏ khoảng thời gian từ 5 ngày trước đến 4 ngày sau ngày rụng trứng ước tính. Trong ví dụ kỳ kinh bắt đầu ngày 15 tháng 12, dải đỏ kéo dài từ ngày 26 tháng 11 đến hết ngày 5 tháng 12. Đây chỉ là quy ước hiển thị, không phải khoảng thời gian dễ thụ thai được xác định bằng đo lường thực tế. Khả năng thụ thai không nhất thiết giống nhau trong cả 10 ngày." },
+      { "title": "Có thể dùng lịch này để xác định ngày an toàn không?", "text": "Không. Ngày rụng trứng có thể thay đổi ngay cả khi bạn có kinh đều. Màu xanh lá chỉ đánh dấu các ngày khác, không có nghĩa là bạn không thể mang thai. Nếu chu kỳ kinh nguyệt không đều hoặc bạn cần tư vấn về biện pháp tránh thai, hãy trao đổi với nhân viên y tế." },
+      { "title": "Số ngày hành kinh có phải là độ dài chu kỳ kinh nguyệt không?", "text": "Số ngày hành kinh là số ngày bạn ra máu kinh. Độ dài chu kỳ là khoảng cách giữa ngày đầu của hai kỳ kinh liên tiếp. Nếu bạn chọn kỳ kinh bắt đầu ngày 15 tháng 12 và kéo dài 7 ngày, lịch sẽ tô hồng từ ngày 15 đến hết ngày 21 tháng 12. Ngày rụng trứng ước tính vẫn giữ nguyên." },
+      { "title": "Các ngày tôi nhập được xử lý như thế nào?", "text": "Việc tính toán chỉ diễn ra trong bộ nhớ của trang này. Các ngày bạn nhập không được gửi đến máy chủ của chúng tôi, đưa vào liên kết hay lưu trong trình duyệt. Khi bạn tải lại trang hoặc đổi ngôn ngữ, dữ liệu đã nhập sẽ bị xóa. Đơn vị lưu trữ trang web có thể xử lý nhật ký yêu cầu truy cập thông thường khi tải trang cho bạn." }
+    ],
+    "source": "Đọc thêm về sự thay đổi của thời điểm rụng trứng:",
+    "reference": "Hội Y học Sinh sản Hoa Kỳ"
+  }
+}

@@ -1,16 +1,21 @@
-// Static export has no request host. Use one explicit production origin for
-// HTML, crawlers and structured data, never a guessed preview hostname.
+export const brandName = "Cycle Calculator";
+
+// Static exports cannot inspect the request host. Both production hostnames
+// must publish the same www URLs, including when SITE_URL was left empty.
+const canonicalOrigin = "https://www.cycle-calc.com";
+
 function productionOrigin(value?: string) {
-  if (!value?.trim()) return undefined;
-  const url = new URL(value.trim());
+  const url = new URL(value?.trim() || canonicalOrigin);
   if (url.protocol !== "https:" || url.pathname !== "/" || url.username || url.password ||
       url.search || url.hash || ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) {
     throw new Error("SITE_URL must be the public HTTPS origin, without a path or query.");
   }
-  return url.origin;
+  return url.hostname === "cycle-calc.com" ? canonicalOrigin : url.origin;
 }
 
-export const site = productionOrigin(process.env.SITE_URL);
+const preview = process.env.NODE_ENV !== "production" || process.env.SEO_NOINDEX === "1" ||
+  (process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main");
+export const site = preview ? undefined : productionOrigin(process.env.SITE_URL);
 export const verification = site ? process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined : undefined;
 export const adsense = site ? process.env.ADSENSE_CLIENT_ID?.trim() || undefined : undefined;
 

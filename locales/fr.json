@@ -1,0 +1,72 @@
+{
+  "locale": "fr",
+  "ogLocale": "fr_FR",
+  "language": "Langue",
+  "languageName": "Français",
+  "seo": {
+    "title": "Calculateur de règles et d’ovulation – Cycle Calculator",
+    "description": "Indiquez le début de vos règles pour estimer la date de l’ovulation précédente. Consultez le calendrier et ajustez la durée des règles, sans compte ni historique.",
+    "keywords": ["calculateur de règles", "calculateur d’ovulation", "calendrier menstruel", "durée des règles", "ovulation avant les règles"]
+  },
+  "title": "Calculateur de règles et d’ovulation",
+  "intro": "Sélectionnez le premier jour de vos règles pour estimer la date de l’ovulation qui les a précédées.",
+  "privacy": "Les calculs se font sur cet appareil. Aucun historique n’est conservé.",
+  "warning": "L’ovulation peut survenir plus tôt ou plus tard. Une grossesse est possible même en dehors des jours indiqués en rouge. N’utilisez pas ce calendrier comme moyen de contraception.",
+  "guide": {
+    "open": "Mode d’emploi",
+    "close": "Fermer le guide",
+    "title": "Comment utiliser le calendrier",
+    "steps": [
+      { "title": "Choisissez le premier jour de vos règles", "text": "Touchez une date sur le calendrier pour indiquer le début de vos règles. Vous pouvez aussi faire glisser le repère rose ou utiliser les flèches de chaque côté pour le déplacer d’un jour à la fois. Appuyez sur Échap pour annuler un déplacement en cours." },
+      { "title": "Indiquez la durée de vos règles", "text": "Utilisez les boutons − et + pour choisir une durée de 1 à 10 jours. Seule la bande rose change, pas la date estimée de l’ovulation." },
+      { "title": "Lisez le calendrier", "text": "Faites glisser la règle graduée pour parcourir les dates sans modifier votre sélection. Le repère rouge ne se déplace pas manuellement. Il indique la date estimée de l’ovulation, 14 jours avant le début de vos règles. La bande rouge couvre les cinq jours précédant cette date, le jour même et les quatre jours suivants." }
+    ],
+    "note": "Ce calendrier n’est pas un moyen de contraception. Si vous actualisez la page ou changez de langue, vos saisies seront effacées."
+  },
+  "calculator": {
+    "region": "Dates des règles et estimations",
+    "noScript": "Activez JavaScript pour calculer les dates sur votre appareil.",
+    "start": "Début des règles",
+    "example": "Ex.",
+    "previous": "Jour précédent",
+    "next": "Jour suivant",
+    "choose": "Choisir la date de début des règles",
+    "length": "Durée des règles",
+    "decrease": "Réduire la durée des règles",
+    "increase": "Augmenter la durée des règles",
+    "ovulation": "Ovul. estimée",
+    "reset": "Réinitialiser",
+    "invalid": "Choisissez une date valide. La date de début précédente a été conservée.",
+    "period": "Règles",
+    "fertile": "Risque estimé",
+    "other": "Autres dates",
+    "separator": ", ",
+    "risk": "Les jours en rouge indiquent une période où le risque de grossesse pourrait être plus élevé.",
+    "outside": "Les dates en gris ne font pas partie de l’estimation",
+    "browse": "Faites glisser la règle graduée pour parcourir les dates. ",
+    "adjust": "Touchez une date ou faites glisser le repère rose pour indiquer le début de vos règles.",
+    "showPeriod": "Voir les règles",
+    "showOvulation": "Voir l’ovulation",
+    "ruler": "Échelle des dates du calendrier",
+    "earlier": "Avancer le début des règles d’un jour",
+    "later": "Repousser le début des règles d’un jour",
+    "bracketShort": "−5 à +4 jours",
+    "bracket": "5 avant + ovulation + 4 après",
+    "formula": "Ovulation estimée = début des règles − 14 jours",
+    "window": "Bande rouge : ",
+    "offset": "de 5 jours avant à 4 jours après",
+    "total": " la date estimée de l’ovulation (10 jours au total)"
+  },
+  "learn": {
+    "title": "Comprendre vos résultats",
+    "items": [
+      { "title": "Comment la date d’ovulation est-elle calculée ?", "text": "Cycle Calculator remonte de 14 jours calendaires à partir du premier jour des règles que vous avez sélectionné. Par exemple, si vos règles ont commencé le 15 décembre, la date estimée de l’ovulation est le 1er décembre. Le calcul porte sur l’ovulation qui a précédé ces règles et ne prédit pas celle du cycle suivant." },
+      { "title": "Pourquoi la bande rouge couvre-t-elle 10 jours ?", "text": "La bande commence cinq jours avant la date estimée de l’ovulation et se termine quatre jours après. Dans l’exemple du 15 décembre, elle va du 26 novembre au 5 décembre inclus. Il s’agit d’une convention d’affichage, pas d’une mesure de votre période de fertilité. Cela ne signifie pas que vous êtes fertile pendant ces dix jours ni que votre fertilité est la même chaque jour." },
+      { "title": "Ce calendrier permet-il de repérer les jours sans risque de grossesse ?", "text": "Non. Même si vos règles sont régulières, la date de l’ovulation peut varier. Le vert indique simplement les autres dates, pas une absence de risque de grossesse. Si vos cycles sont irréguliers ou si vous avez besoin de conseils en matière de contraception, consultez un professionnel de santé." },
+      { "title": "La durée des règles et celle du cycle sont-elles identiques ?", "text": "La durée des règles correspond au nombre de jours de saignement. La durée du cycle est l’intervalle entre le premier jour des règles et le premier jour des règles suivantes. Si vous indiquez que vos règles ont commencé le 15 décembre et ont duré sept jours, les dates du 15 au 21 décembre apparaissent en rose. La date estimée de l’ovulation ne change pas." },
+      { "title": "Que deviennent mes dates ?", "text": "Les calculs se font dans la mémoire de cette page. Vos dates ne sont ni envoyées à nos serveurs, ni intégrées aux liens, ni enregistrées dans votre navigateur. Vos saisies sont effacées si vous actualisez la page ou changez de langue. Lorsque vous consultez le site, les hébergeurs peuvent traiter les journaux de requêtes habituels." }
+    ],
+    "source": "Pour en savoir plus sur les variations de la date d’ovulation :",
+    "reference": "American Society for Reproductive Medicine"
+  }
+}

@@ -1,28 +1,30 @@
-# Cycle Note 上线清单
+# Cycle Calculator 上线清单
 
-## 1. 绑定域名并配置生产构建
+## 1. 部署 `www` 正式版
 
-在 Cloudflare 的 `cycle-note` Worker 上绑定自定义域名，等 HTTPS 可用后，选定一个主域名（带或不带 `www` 二选一）。将其他自有域名永久重定向到主域名，保留路径，避免把 `/zh-CN/` 重定向到英文首页。确认正式域名正常后，可关闭 `workers.dev` 入口。
+唯一主站是 [https://www.cycle-calc.com/](https://www.cycle-calc.com/)。Cloudflare Workers Builds 的生产分支为 `main`，构建命令 `npm run build`，部署命令 `npx wrangler deploy`。在 **Settings → Build → Build variables and secrets** 检查以下变量。设置后重新构建，仅修改运行时变量不会改变静态 HTML。
 
-按 [.env.example](./.env.example) 设置以下构建变量。它们会出现在公开文件中，不要填写 API 密钥、登录凭据或用户信息。
-
-- `SITE_URL`：正式上线必填，包含 `https://` 和主域名，不含子路径、参数或片段。未填时，页面声明 `noindex, follow`，站点地图不含网址，且不输出 Google 验证信息。`robots.txt` 仍允许抓取，以便搜索引擎读到 `noindex`。这不等于访问控制。
+- `SITE_URL`：不用设置，默认 `https://www.cycle-calc.com`。若已配置其他临时域名，删除该变量或改成正式地址。
+- `SEO_NOINDEX`：正式构建留空。开发模式、Workers 非 `main` 分支或 `SEO_NOINDEX=1` 的构建使用 `noindex, follow`，不输出正式网址和 Google 验证信息。本地模拟预览可运行 `SEO_NOINDEX=1 npm run build`。`noindex` 不限制访问。
 - `GOOGLE_SITE_VERIFICATION`：可选。填写 Search Console HTML 验证标签的 `content` 值，不要复制整个标签。用 DNS 验证时留空。
 - `ADSENSE_CLIENT_ID`：可选。填写 `ca-pub-` 加 16 位发布商编号。未配置时，`ads.txt` 只有注释。
 
-选择一种发布方式：
+### 裸域 301（Cloudflare 域名设置）
 
-- **Cloudflare Workers 连接 Git**：将根目录设为包含 `package.json` 和 `wrangler.jsonc` 的目录。使用 Node.js 22.14 或以上，构建命令 `npm run build`，部署命令 `npx wrangler deploy`。仅在正式构建中设置上述变量，保存后重新构建并部署。
-- **本地构建后直接上传**：在 `cycle-note/` 下按模板创建 `.env.production.local`，执行 `npm ci`、`npm run build`，然后只上传 `out/` 到 Pages。要重新生成不收录的预览版本，请先移除本地生产变量或将 `SITE_URL` 置空后重新构建。
+在 Cloudflare 选择 **cycle-calc.com → Rules → Redirect Rules → Single Redirect**，创建一条通配符规则（[官方示例](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-root-to-www/)）。两个主机均需经过 Cloudflare 代理，不能同时设置反向的 `www` 到裸域规则。
 
-这是静态导出。修改环境变量、域名或验证编号后必须重新构建，不能只改运行时配置。不要把带正式配置的 `out/` 上传到公开预览站。
+- Request URL：`http*://cycle-calc.com/*`
+- Target URL：`https://www.cycle-calc.com/${2}`（第一个 `*` 匹配协议后缀，第二个匹配路径）
+- Status code：`301`；勾选 **Preserve query string**，保存并部署。
+
+验证 `https://cycle-calc.com/ja/?ref=test` 应一次跳转到 `https://www.cycle-calc.com/ja/?ref=test`。`www` 上的同一页面应返回 200，canonical 不含查询参数。开启 Always Use HTTPS 以覆盖 `http://www.cycle-calc.com/`。这条域名规则不在仓库中，静态资源的 `_redirects` 不支持按主机名匹配。
 
 ## 2. 检查线上响应
 
-以下路径相对于 `SITE_URL`，均应返回 HTTP 200，且不要求登录：
+以下路径相对于 `https://www.cycle-calc.com`，均应返回 HTTP 200，且不要求登录：
 
-- `/` 和 `/zh-CN/`：查看网页源代码，确认 `lang`、标题、描述、关键词、JSON-LD 和页面语言一致。每页的 canonical 指向自身；`hreflang` 同时包含 `en`、`zh-CN` 和指向英文首页的 `x-default`。确认页面及响应头没有 `noindex`。
-- `/robots.txt`：包含正式域名下的 `Sitemap:` 地址；`/sitemap.xml` 包含两个正式页面及各自的语言链接。若使用 Cloudflare 的托管 robots 功能，检查它没有覆盖站点地图或阻止 Googlebot。
+- 首页及各语言页面：`lang`、标题、描述、关键词、应用及 FAQ 的 JSON-LD 和页面语言一致。每页的 canonical 指向自身的 `www` 地址；`hreflang` 包含全部语言（含自身）和指向英文首页的 `x-default`。确认页面及响应头没有 `noindex`。
+- [robots.txt](https://www.cycle-calc.com/robots.txt)：包含 `Sitemap: https://www.cycle-calc.com/sitemap.xml`；[sitemap.xml](https://www.cycle-calc.com/sitemap.xml) 中每份语言词典只对应一个 `<loc>`，同一份地图覆盖全部语言。若使用 Cloudflare 的托管 robots 功能，检查它没有覆盖站点地图或阻止 Googlebot。
 - `/share.png`：可直接打开的社交分享图，不包含用户日期。
 - `/ads.txt`：配置发布商后，核对发布商号与 AdSense 后台一致。文件中的编号以 `pub-` 开头，网页验证标签中的编号以 `ca-pub-` 开头。
 
@@ -30,8 +32,8 @@
 
 ## 3. 提交 Google Search Console
 
-1. 在 [Search Console](https://search.google.com/search-console/) 添加「网域」资源，按提示在 Cloudflare DNS 添加 Google 提供的 TXT 记录，验证并保留记录。也可以用「网址前缀」资源，填写完整 HTTPS 地址，按上面的 HTML 标签方式重新构建、发布后验证。参见[所有权验证说明](https://support.google.com/webmasters/answer/9008080)。
-2. 在「站点地图」提交正式域名下的 `/sitemap.xml`。用「网址检查」分别测试英文和中文页面，确认可编入索引，再请求收录。
+1. 在 [Search Console](https://search.google.com/search-console/) 添加「网址前缀」资源 `https://www.cycle-calc.com/`。也可选择「网域」资源 `cycle-calc.com`，通过 Cloudflare DNS 的 TXT 记录同时验证裸域和所有子域名。参见[所有权验证说明](https://support.google.com/webmasters/answer/9008080)。
+2. 在「站点地图」提交 `https://www.cycle-calc.com/sitemap.xml`（若已有网址前缀只填 `sitemap.xml`），无需分别提交每个语言。用「网址检查 → 测试实际网址」检查首页和代表性语言路径，确认允许编入索引，再请求收录。
 3. 在「效果」中分语言页面查看查询词、展示次数、点击率和排名。持续检查移动端 Core Web Vitals。同步更新中英文计算示例、适用范围和可信来源；未经专业审核不要标注「已医学审核」。Google 不使用 `meta keywords` 排名，收录和前十排名都无法保证。
 
 ## 4. 接入 AdSense 前

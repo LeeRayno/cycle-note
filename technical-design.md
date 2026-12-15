@@ -1,4 +1,4 @@
-# Cycle Note 技术设计 · v1.0
+# Cycle Calculator 技术设计 · v1.0
 
 产品假设及运行说明见 [项目入口](./README.md)，执行顺序及验收状态见 [实施步骤](./implementation-plan.md)。
 

@@ -1,8 +1,10 @@
-# Cycle Note · 月经周期刻度尺
+# Cycle Calculator · 月经周期刻度尺
 
-Next.js 静态站，默认英文 `/`，简体中文 `/zh-CN/`。浏览器语言不会强制跳转。导航下拉框和页脚都能切换语言，切换后不传递任何健康数据。
+Next.js 静态站，主站 [www.cycle-calc.com](https://www.cycle-calc.com/)。导航下拉框和页脚都能切换语言，不按浏览器语言强制跳转，也不通过链接传递健康数据。
 
-**首次部署不需要域名。** 先用 Cloudflare Workers 提供的 `workers.dev` 地址验收。`SITE_URL` 留空时可以正常访问，页面声明 `noindex`，站点地图不列出网址。`noindex` 不能限制访问，公开地址仍可访问。
+当前提供 15 种语言：英语 `/`、简体中文 `/zh-CN/`、繁体中文 `/zh-TW/`、日语 `/ja/`、韩语 `/ko/`、俄语 `/ru/`、马来语 `/ms/`、印尼语 `/id/`、土耳其语 `/tr/`、泰语 `/th/`、越南语 `/vi/`、西班牙语 `/es/`、法语 `/fr/`、德语 `/de/`、葡萄牙语（巴西）`/pt/`。
+
+**正式构建默认允许收录。** `npm run build` 生成 `www` 规范网址和多语言站点地图。`npm run dev` 与 Workers 非 `main` 分支构建默认 `noindex`。手动发布预览时先执行 `SEO_NOINDEX=1 npm run build`。域名跳转与 Search Console 操作见[上线清单](./seo-launch.md)。
 
 ## 本地运行
 
@@ -42,23 +44,23 @@ npm run test:e2e
    核对暂存列表：应包含源码、`locales/`、`package-lock.json` 和 `.env.example`，不应包含真实环境变量、`node_modules/`、`out/`、`.next/` 或 `.wrangler/`。核对后替换下方远端地址再执行：
 
    ```sh
-   git commit -m "Initial Cycle Note static site"
+   git commit -m "Initial Cycle Calculator static site"
    git remote add origin https://github.com/OWNER/REPO.git
    git push -u origin main
    ```
 
 2. 在 **Workers & Pages** 打开 `cycle-note` Worker，确认已连接 GitHub 仓库，生产分支为 `main`。构建根目录使用包含 `package.json` 和 `wrangler.jsonc` 的目录（独立仓库即仓库根目录）。使用 Node.js 22.14 或更高版本，构建命令 `npm run build`，部署命令 `npx wrangler deploy`。
-3. 第一次部署时，生产和预览环境均留空 `SITE_URL`、`GOOGLE_SITE_VERIFICATION`、`ADSENSE_CLIENT_ID`。在生成的 `workers.dev` 地址上直接打开 `/`、`/zh-CN/`，刷新中文页、切换语言并拖动日期，检查 `/en/` 和不存在的路径返回 404。
-4. 验收后再绑定自定义域名，按[正式域名上线清单](./seo-launch.md)设置生产变量并重新部署。此时再验证 Search Console 和提交站点地图。
+3. 检查正式构建没有设置 `SEO_NOINDEX=1`，`SITE_URL` 留空或设为 `https://www.cycle-calc.com`。在主站打开 `/`、`/zh-CN/`、`/ja/` 等路径，刷新页面、切换语言并拖动日期，检查 `/en/` 和不存在的路径返回 404。
+4. 按[正式域名上线清单](./seo-launch.md)确认裸域 301、站点地图和规范地址，再验证 Search Console 和提交站点地图。
 
 `wrangler.jsonc` 必须随代码提交。Wrangler 只发布 `out/`；预检日志应显示 `Read … files from the assets directory …/out`。如果出现 `OpenNext` 或 `.next/standalone`，请检查构建的提交和根目录是否包含该配置文件。不要重新部署缺少配置的旧提交。
 
 ## 添加语言
 
-1. 复制 `locales/en.json` 到 `locales/<语言代码>.json`。文件名区分大小写，使用规范语言标签，例如 `ja.json` 或 `pt-BR.json`。
-2. 以日语为例，填写 `"locale": "ja"`、`"languageName": "日本語"`、`"ogLocale": "ja_JP"`，翻译其他字段，包括 SEO、无障碍标签和常见问题。不要将未完成的 JSON 放在 `locales/` 下。
+1. 复制 `locales/en.json` 到 `locales/<语言代码>.json`。文件名区分大小写，使用规范语言标签，例如 `it.json`。
+2. 以意大利语为例，填写 `"locale": "it"`、`"languageName": "Italiano"`、`"ogLocale": "it_IT"`，翻译其他字段，包括 SEO、无障碍标签和常见问题。不要将未完成的 JSON 放在 `locales/` 下。
 3. 重启开发服务器或重新构建。`src/i18n/config.ts` 扫描文件名，`src/i18n/dictionary.ts` 按英文词典结构检查字段。缺失字段、空译文或不匹配的语言代码会导致构建失败。日期、数字和天数单位由浏览器 `Intl` 按语言格式化。
-4. 运行 `npm test`、`npm run build` 和 `npm run test:e2e`。检查 `out/ja/index.html`、语言菜单、移动端排版和跨月日期。新语言自动加入已有的搜索元数据，配置正式域名后才会写入站点地图。
+4. 运行 `npm test`、`npm run build` 和 `npm run test:e2e`。检查 `out/it/index.html`、语言菜单、移动端排版和跨月日期。新语言自动加入搜索元数据和正式版站点地图。
 
 路由不随语言数量增加：`src/app/(default)/` 提供英文首页，`src/app/[locale]/` 通过 `generateStaticParams` 导出所有其他语言。每页仅向浏览器提供当前语言的内容和语言选项，不需要在线翻译接口。
 

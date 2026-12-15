@@ -4,7 +4,7 @@
   "language": "Language",
   "languageName": "English",
   "seo": {
-    "title": "Period & Ovulation Calculator | Cycle Note",
+    "title": "Period & Ovulation Calculator – Cycle Calculator",
     "description": "Select a period start date to estimate when ovulation may have occurred before it. Explore the calendar and adjust period length, with no account or saved history.",
     "keywords": ["period calculator", "ovulation calculator", "menstrual calendar", "period length", "ovulation before a period"]
   },
@@ -60,7 +60,7 @@
   "learn": {
     "title": "Understanding your results",
     "items": [
-      { "title": "How is the ovulation date calculated?", "text": "Cycle Note counts back 14 calendar days from the first day of the period you select. For example, if your period began on December 15, the estimated ovulation date is December 1. The tool looks back from a period, not ahead to the next cycle." },
+      { "title": "How is the ovulation date calculated?", "text": "Cycle Calculator counts back 14 calendar days from the first day of the period you select. For example, if your period began on December 15, the estimated ovulation date is December 1. The tool looks back from a period, not ahead to the next cycle." },
       { "title": "Why does the red band span 10 days?", "text": "The calendar highlights five days before the estimate through four days after it. In the December 15 example, that means November 26 through December 5. This display rule is not a measured fertile window. It does not mean you are equally fertile on all ten days." },
       { "title": "Can this calendar identify safe days?", "text": "No. Even with regular periods, ovulation can shift. Green means other dates, not zero pregnancy risk. If your cycles are irregular or you need contraception advice, talk to a healthcare professional." },
       { "title": "Is period length the same as cycle length?", "text": "Period length is the number of days you bleed. Cycle length is the interval between the first days of consecutive periods. Setting a seven-day period beginning December 15 colors December 15–21 pink; it does not change the estimated ovulation date." },

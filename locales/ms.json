@@ -1,0 +1,72 @@
+{
+  "locale": "ms",
+  "ogLocale": "ms_MY",
+  "language": "Bahasa",
+  "languageName": "Bahasa Melayu",
+  "seo": {
+    "title": "Kalkulator Haid dan Ovulasi – Cycle Calculator",
+    "description": "Pilih tarikh mula haid untuk menganggarkan tarikh ovulasi sebelumnya. Semak kalendar dan laraskan tempoh haid tanpa akaun. Sejarah tidak disimpan.",
+    "keywords": ["kalkulator haid", "kalkulator ovulasi", "kalendar haid", "tempoh haid", "ovulasi sebelum haid"]
+  },
+  "title": "Kalkulator Haid dan Ovulasi",
+  "intro": "Pilih tarikh mula haid untuk menganggarkan bila ovulasi berlaku sebelum haid tersebut.",
+  "privacy": "Pengiraan dibuat pada peranti ini. Sejarah tidak disimpan.",
+  "warning": "Ovulasi boleh berlaku lebih awal atau lebih lewat. Anda masih boleh hamil pada hari yang tidak ditandakan dengan warna merah. Jangan gunakan kalendar ini untuk mencegah kehamilan.",
+  "guide": {
+    "open": "Cara guna",
+    "close": "Tutup panduan",
+    "title": "Cara menggunakan kalendar",
+    "steps": [
+      { "title": "Pilih hari pertama haid", "text": "Ketik mana-mana tarikh pada skala untuk menetapkan tarikh mula haid. Anda juga boleh menyeret penanda merah jambu atau menggunakan anak panah di sisinya untuk beralih sehari pada satu masa. Tekan Esc untuk membatalkan seretan." },
+      { "title": "Tetapkan tempoh haid", "text": "Gunakan butang − dan + untuk memilih tempoh 1 hingga 10 hari. Hanya panjang jalur merah jambu yang berubah. Anggaran tarikh ovulasi kekal sama." },
+      { "title": "Baca kalendar", "text": "Seret skala untuk melihat tarikh lain tanpa mengubah tarikh pilihan anda. Penanda merah tidak boleh dialihkan. Penanda ini menunjukkan anggaran tarikh ovulasi, iaitu 14 hari sebelum haid bermula. Jalur merah meliputi lima hari sebelum tarikh anggaran, hari itu sendiri dan empat hari selepasnya." }
+    ],
+    "note": "Jangan gunakan kalendar ini untuk mencegah kehamilan. Jika anda memuat semula halaman atau menukar bahasa, semua maklumat yang anda masukkan akan dipadamkan."
+  },
+  "calculator": {
+    "region": "Tetapan haid dan anggaran ovulasi",
+    "noScript": "Aktifkan JavaScript untuk mengira tarikh pada peranti anda.",
+    "start": "Mula haid",
+    "example": "Contoh",
+    "previous": "Hari sebelumnya",
+    "next": "Hari berikutnya",
+    "choose": "Pilih tarikh mula haid",
+    "length": "Tempoh haid",
+    "decrease": "Pendekkan tempoh haid",
+    "increase": "Panjangkan tempoh haid",
+    "ovulation": "≈ Ovulasi",
+    "reset": "Set semula",
+    "invalid": "Pilih tarikh yang sah. Tarikh mula haid yang dipilih sebelum ini tidak berubah.",
+    "period": "Haid",
+    "fertile": "Anggaran waktu subur",
+    "other": "Tarikh lain",
+    "separator": ", ",
+    "risk": "Warna merah menandakan tempoh apabila kemungkinan untuk hamil dianggarkan lebih tinggi.",
+    "outside": "Kelabu: di luar tempoh anggaran",
+    "browse": "Seret skala untuk melihat tarikh lain. ",
+    "adjust": "Ketik tarikh atau seret penanda merah jambu untuk menetapkan tarikh mula haid.",
+    "showPeriod": "Lihat haid",
+    "showOvulation": "Lihat ovulasi",
+    "ruler": "Skala kalendar",
+    "earlier": "Awalkan tarikh mula haid sehari",
+    "later": "Lewatkan tarikh mula haid sehari",
+    "bracketShort": "−5 hingga +4 hari",
+    "bracket": "−5 hari · ovulasi · +4 hari",
+    "formula": "Anggaran ovulasi = tarikh mula haid − 14 hari",
+    "window": "Jalur merah: ",
+    "offset": "5 hari sebelum hingga 4 hari selepas",
+    "total": " anggaran tarikh ovulasi (10 hari kesemuanya)"
+  },
+  "learn": {
+    "title": "Memahami hasil pengiraan",
+    "items": [
+      { "title": "Bagaimanakah tarikh ovulasi dianggarkan?", "text": "Cycle Calculator mengira 14 hari kalendar ke belakang dari hari pertama haid yang anda pilih. Contohnya, jika haid anda bermula pada 15 Disember, anggaran tarikh ovulasi ialah 1 Disember. Pengiraan ini menganggarkan bila ovulasi berlaku sebelum haid tersebut, bukan meramalkan ovulasi dalam kitaran seterusnya." },
+      { "title": "Mengapakah jalur merah meliputi 10 hari?", "text": "Kalendar menandakan tempoh dari lima hari sebelum anggaran tarikh ovulasi hingga empat hari selepasnya. Dalam contoh haid yang bermula pada 15 Disember, jalur merah meliputi 26 November hingga 5 Disember. Ini hanyalah cara kalendar memaparkan anggaran, bukan hasil pengukuran waktu subur sebenar. Tahap kesuburan anda tidak semestinya sama sepanjang sepuluh hari itu." },
+      { "title": "Bolehkah kalendar ini menentukan hari yang selamat untuk mengelakkan kehamilan?", "text": "Tidak. Waktu ovulasi boleh berubah walaupun haid anda teratur. Warna hijau menandakan tarikh lain, bukan bermakna tiada risiko kehamilan. Jika kitaran haid anda tidak teratur atau anda memerlukan nasihat tentang kaedah pencegahan kehamilan, berbincanglah dengan doktor atau petugas kesihatan yang berkelayakan." },
+      { "title": "Adakah tempoh haid sama dengan panjang kitaran haid?", "text": "Tempoh haid ialah bilangan hari anda mengalami pendarahan haid. Panjang kitaran pula ialah selang masa antara hari pertama haid dengan hari pertama haid berikutnya. Jika anda menetapkan tempoh haid selama tujuh hari bermula pada 15 Disember, tarikh 15 hingga 21 Disember akan ditandakan dengan warna merah jambu. Anggaran tarikh ovulasi tidak berubah." },
+      { "title": "Apakah yang berlaku kepada tarikh yang saya masukkan?", "text": "Semua pengiraan tarikh dibuat dalam memori halaman ini. Tarikh anda tidak dihantar ke pelayan kami, dimasukkan dalam pautan atau disimpan dalam storan pelayar. Apabila anda memuat semula halaman atau menukar bahasa, maklumat yang anda masukkan akan dipadamkan. Penyedia perkhidmatan pengehosan mungkin memproses log permintaan standard semasa memaparkan laman ini kepada anda." }
+    ],
+    "source": "Bacaan lanjut tentang perubahan waktu ovulasi:",
+    "reference": "American Society for Reproductive Medicine"
+  }
+}

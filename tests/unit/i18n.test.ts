@@ -10,15 +10,22 @@ describe("locale discovery and validation", () => {
     expect(localePath(defaultLocale)).toBe("/");
     expect(translatedLocales).not.toContain(defaultLocale);
     expect((await getLanguages()).map(item => item.locale)).toEqual(locales);
-    for (const code of translatedLocales) expect(localePath(code)).toBe(`/${code}/`);
+    for (const code of translatedLocales) {
+      expect(localePath(code)).toBe(`/${code}/`);
+      const dictionary = await getDictionary(code);
+      expect(dictionary.guide.steps, code).toHaveLength(en.guide.steps.length);
+      expect(dictionary.learn.items, code).toHaveLength(en.learn.items.length);
+      expect(dictionary.seo.title, code).not.toBe(en.seo.title);
+      expect(dictionary.warning, code).not.toBe(en.warning);
+    }
     await expect(getDictionary("not-a-locale")).rejects.toThrow(/Unsupported locale/);
   });
 
   it("accepts a new locale without a registration entry and rejects inconsistent metadata", () => {
-    const dictionary = { ...en, locale: "ja", ogLocale: "ja_JP", languageName: "日本語" };
-    expect(() => validateDictionary("ja", dictionary)).not.toThrow();
+    const dictionary = { ...en, locale: "it", ogLocale: "it_IT", languageName: "Italiano" };
+    expect(() => validateDictionary("it", dictionary)).not.toThrow();
     expect(() => validateDictionary("fr", dictionary)).toThrow(/filename/);
-    expect(() => validateDictionary("ja", { ...dictionary, ogLocale: "ja-JP" })).toThrow(/ogLocale/);
+    expect(() => validateDictionary("it", { ...dictionary, ogLocale: "it-IT" })).toThrow(/ogLocale/);
   });
 
   it("reports the path of incomplete translations, including nested list entries", () => {

@@ -124,7 +124,8 @@
   .stepper span { min-width: 44px; }
   .results { grid-template-columns: 1fr; }
   .result { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; gap: 8px; }
-  .result dt { flex-shrink: 0; font-size: 13px; }
+  .result dt { flex-shrink: 0; max-width: 56%; font-size: 13px; overflow-wrap: anywhere; }
+  .result i { flex: none; }
   .result dd { margin: 0; text-align: right; font-size: 13px; text-wrap: balance; }
   .legend { margin-top: 12px; }
 }
