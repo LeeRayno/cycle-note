@@ -1,38 +1,59 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Droplet, Flower2,
-  Leaf, LockKeyhole, Minus, Plus, RotateCcw, Timer, TriangleAlert,
+  CalendarDays, ChevronDown, ChevronLeft, ChevronRight,
+  LockKeyhole, Minus, Plus, RotateCcw, Timer,
 } from "lucide-react";
 import {
   calculate, calendarText, defaultStart, DEFAULT_LENGTH, iso, MAX_START,
   MIN_START, parseDay, type Day,
 } from "@/lib/cycle";
 import type { CalculatorProps } from "@/i18n/dictionary";
+import CycleResults from "./CycleResults";
 import CycleRuler from "./CycleRuler";
 import styles from "./calculator.module.css";
 
-const subscribe = () => () => {};
+// Pre-render the FAQ example so crawlers and the first paint share one full
+// control shell (steppers, reset, ruler). After mount, today follows the device.
+const EXAMPLE_START = parseDay("2026-12-15")!;
 
 export default function CycleCalculator({ locale, t }: CalculatorProps) {
-  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  const [today, setToday] = useState(EXAMPLE_START);
+
+  useEffect(() => {
+    let timer = 0;
+    function refresh() {
+      setToday(defaultStart());
+      clearTimeout(timer);
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      timer = window.setTimeout(refresh, midnight.getTime() - now.getTime());
+    }
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+
   return (
     <section className={styles.panel} aria-label={t.region}>
-      {mounted ? <Calculator locale={locale} t={t} /> : <div className={styles.placeholder} aria-busy="true">
-        <noscript>{t.noScript}</noscript>
-      </div>}
+      <Calculator locale={locale} t={t} today={today} />
     </section>
   );
 }
 
-function Calculator({ locale, t }: CalculatorProps) {
+function Calculator({ locale, t, today }: CalculatorProps & { today: Day }) {
   const calendar = useMemo(() => calendarText(locale), [locale]);
   const { dateText, rangeText, duration } = calendar;
-  const [start, setStart] = useState<Day>(() => defaultStart());
+  const [picked, setPicked] = useState<Day | null>(null);
+  const start = picked ?? today;
   const [length, setLength] = useState(DEFAULT_LENGTH);
   const [draft, setDraft] = useState<Day | null>(null);
-  const [example, setExample] = useState(true);
   const [error, setError] = useState(false);
   const [resetId, setResetId] = useState(0);
   const shown = draft ?? start;
@@ -42,25 +63,17 @@ function Calculator({ locale, t }: CalculatorProps) {
 
   function commit(value: Day) {
     if (value < MIN_START || value > MAX_START) return;
-    setStart(value);
+    setPicked(value);
     setDraft(null);
-    setExample(false);
     setError(false);
   }
 
   function reset() {
-    setStart(defaultStart());
+    setPicked(null);
     setLength(DEFAULT_LENGTH);
-    setExample(true);
     setError(false);
     setResetId(id => id + 1);
   }
-
-  const summaries = [
-    { label: t.period, phase: "period", icon: Droplet, value: rangeText(cycle.period) },
-    { label: t.fertile, phase: "fertile", icon: Flower2, value: rangeText(cycle.fertile) },
-    { label: t.other, phase: "other", icon: Leaf, value: cycle.other.map(rangeText).join(t.separator) },
-  ];
 
   return (
     <>
@@ -68,7 +81,7 @@ function Calculator({ locale, t }: CalculatorProps) {
         <div className={styles.field}>
           <div className={styles.label}>
             <CalendarDays />{t.start}
-            {example && !dragging && length === DEFAULT_LENGTH && <small>{t.example}</small>}
+            {picked === null && <small>{t.example}</small>}
           </div>
           <div className={styles.stepper}>
             <button aria-label={t.previous} disabled={start === MIN_START} onClick={() => commit(start - 1)}><ChevronLeft /></button>
@@ -110,19 +123,9 @@ function Calculator({ locale, t }: CalculatorProps) {
         <button className={styles.reset} onClick={reset}><RotateCcw size={16} />{t.reset}</button>
       </fieldset>
       {error && <p className={styles.error} role="alert">{t.invalid}</p>}
-      <CycleRuler calendar={calendar} t={t} cycle={cycle} onPreview={setDraft} onCommit={commit} resetId={resetId} />
-      <dl className={styles.results}>
-        {summaries.map(({ label, phase, icon: Icon, value }) => (
-          <div key={phase} className={styles.result} data-phase={phase}>
-            <dt><i><Icon size={21} /></i>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className={styles.legend}>
-        <strong><TriangleAlert size={15} />{t.risk}</strong>
-        <span>{t.outside}</span>
-      </div>
+      <CycleRuler calendar={calendar} t={t} cycle={cycle} today={today}
+        onPreview={setDraft} onCommit={commit} resetId={resetId} />
+      <CycleResults calendar={calendar} t={t} cycle={cycle} />
       <span className="sr-only" aria-live="polite" aria-atomic="true">
         {t.start}: {dateText(start, true)}; {t.period}: {rangeText(committed.period)};
         {t.ovulation}: {dateText(committed.ovulation, true)}; {t.fertile}: {rangeText(committed.fertile)}

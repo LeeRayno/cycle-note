@@ -6,7 +6,13 @@
   "seo": {
     "title": "Calculadora menstrual e de ovulação – Cycle Calculator",
     "description": "Informe o início da menstruação para estimar a data da ovulação anterior. Consulte o calendário e ajuste a duração da menstruação, sem cadastro nem histórico.",
-    "keywords": ["calculadora menstrual", "calculadora de ovulação", "calendário menstrual", "duração da menstruação", "ovulação antes da menstruação"]
+    "keywords": [
+      "calculadora menstrual",
+      "calculadora de ovulação",
+      "calendário menstrual",
+      "duração da menstruação",
+      "ovulação antes da menstruação"
+    ]
   },
   "title": "Calculadora menstrual e de ovulação",
   "intro": "Selecione o primeiro dia da sua menstruação para estimar quando você pode ter ovulado antes dessa data.",
@@ -17,15 +23,24 @@
     "close": "Fechar o guia",
     "title": "Como usar o calendário",
     "steps": [
-      { "title": "Escolha o primeiro dia da menstruação", "text": "Toque em uma data na régua para marcar o início da menstruação. Você também pode arrastar o marcador rosa ou usar as setas ao lado dele para avançar ou voltar um dia de cada vez. Para cancelar o movimento, pressione Esc enquanto arrasta o marcador." },
-      { "title": "Informe quanto tempo dura a menstruação", "text": "Use os botões − e + para escolher de 1 a 10 dias. Isso altera apenas a faixa rosa, sem mudar a data estimada da ovulação." },
-      { "title": "Entenda o calendário", "text": "Arraste a régua para ver outras datas sem mudar a data selecionada. O marcador vermelho não pode ser movido manualmente. Ele indica a data estimada da ovulação, 14 dias antes do início da menstruação. A faixa vermelha inclui os cinco dias anteriores à data estimada, o próprio dia e os quatro dias seguintes." }
+      {
+        "title": "Escolha o primeiro dia da menstruação",
+        "text": "Toque em uma data na régua para marcar o início da menstruação. Você também pode arrastar o marcador rosa ou usar as setas ao lado dele para avançar ou voltar um dia de cada vez. Para cancelar o movimento, pressione Esc enquanto arrasta o marcador."
+      },
+      {
+        "title": "Informe quanto tempo dura a menstruação",
+        "text": "Use os botões − e + para escolher de 1 a 10 dias. Isso altera apenas a faixa rosa, sem mudar a data estimada da ovulação."
+      },
+      {
+        "title": "Entenda o calendário",
+        "text": "Arraste a régua para ver outras datas sem mudar a data selecionada. O marcador vermelho não pode ser movido manualmente. Ele indica a data estimada da ovulação, 14 dias antes do início da menstruação. A faixa vermelha inclui os cinco dias anteriores à data estimada, o próprio dia e os quatro dias seguintes."
+      }
     ],
     "note": "Não use este calendário como método contraceptivo. Ao recarregar a página ou mudar de idioma, você perde os dados que informou."
   },
   "calculator": {
     "region": "Dados da menstruação e estimativas",
-    "noScript": "Ative o JavaScript para calcular as datas no seu dispositivo.",
+    "today": "Hoje",
     "start": "Início do fluxo",
     "example": "Exemplo",
     "previous": "Dia anterior",
@@ -60,11 +75,26 @@
   "learn": {
     "title": "Entenda seus resultados",
     "items": [
-      { "title": "Como é calculada a data da ovulação?", "text": "O Cycle Calculator conta 14 dias corridos para trás a partir do primeiro dia da menstruação que você selecionou. Por exemplo, se a menstruação começou em 15 de dezembro, a data estimada da ovulação é 1º de dezembro. A calculadora estima quando você pode ter ovulado antes dessa menstruação, sem prever a ovulação do próximo ciclo." },
-      { "title": "Por que a faixa vermelha abrange 10 dias?", "text": "A faixa começa cinco dias antes da data estimada da ovulação e termina quatro dias depois. No exemplo de 15 de dezembro, ela vai de 26 de novembro a 5 de dezembro. Essa é apenas uma forma de destacar as datas no calendário, não uma medição do seu período fértil. Isso não significa que você esteja fértil nos dez dias nem que a chance de engravidar seja a mesma a cada dia." },
-      { "title": "O calendário mostra quais dias são seguros para evitar uma gravidez?", "text": "Não. Mesmo que sua menstruação seja regular, a data da ovulação pode variar. O verde indica apenas as outras datas, não a ausência de risco de gravidez. Se seus ciclos são irregulares ou se você precisa de orientação sobre métodos contraceptivos, consulte um profissional de saúde." },
-      { "title": "A duração da menstruação é a mesma que a do ciclo?", "text": "A duração da menstruação é o número de dias de sangramento. A duração do ciclo é o intervalo entre o primeiro dia de uma menstruação e o primeiro dia da seguinte. Se você selecionar 15 de dezembro como início da menstruação e uma duração de sete dias, os dias de 15 a 21 de dezembro ficarão em rosa. A data estimada da ovulação não muda." },
-      { "title": "O que acontece com as datas que informo?", "text": "Os cálculos são feitos na memória desta página. As datas não são enviadas aos nossos servidores, incluídas em links nem salvas no navegador. Os dados que você informou são apagados quando você recarrega a página ou muda de idioma. Ao exibir o site, os provedores de hospedagem podem processar os registros de acesso de rotina." }
+      {
+        "title": "Como é calculada a data da ovulação?",
+        "text": "O Cycle Calculator conta 14 dias corridos para trás a partir do primeiro dia da menstruação que você selecionou. Por exemplo, se a menstruação começou em 15 de dezembro, a data estimada da ovulação é 1º de dezembro. A calculadora estima quando você pode ter ovulado antes dessa menstruação, sem prever a ovulação do próximo ciclo."
+      },
+      {
+        "title": "Por que a faixa vermelha abrange 10 dias?",
+        "text": "A faixa começa cinco dias antes da data estimada da ovulação e termina quatro dias depois. No exemplo de 15 de dezembro, ela vai de 26 de novembro a 5 de dezembro. Essa é apenas uma forma de destacar as datas no calendário, não uma medição do seu período fértil. Isso não significa que você esteja fértil nos dez dias nem que a chance de engravidar seja a mesma a cada dia."
+      },
+      {
+        "title": "O calendário mostra quais dias são seguros para evitar uma gravidez?",
+        "text": "Não. Mesmo que sua menstruação seja regular, a data da ovulação pode variar. O verde indica apenas as outras datas, não a ausência de risco de gravidez. Se seus ciclos são irregulares ou se você precisa de orientação sobre métodos contraceptivos, consulte um profissional de saúde."
+      },
+      {
+        "title": "A duração da menstruação é a mesma que a do ciclo?",
+        "text": "A duração da menstruação é o número de dias de sangramento. A duração do ciclo é o intervalo entre o primeiro dia de uma menstruação e o primeiro dia da seguinte. Se você selecionar 15 de dezembro como início da menstruação e uma duração de sete dias, os dias de 15 a 21 de dezembro ficarão em rosa. A data estimada da ovulação não muda."
+      },
+      {
+        "title": "O que acontece com as datas que informo?",
+        "text": "Os cálculos são feitos na memória desta página. As datas não são enviadas aos nossos servidores, incluídas em links nem salvas no navegador. Os dados que você informou são apagados quando você recarrega a página ou muda de idioma. Ao exibir o site, os provedores de hospedagem podem processar os registros de acesso de rotina."
+      }
     ],
     "source": "Saiba mais sobre as variações na data da ovulação:",
     "reference": "American Society for Reproductive Medicine"

@@ -6,7 +6,13 @@
   "seo": {
     "title": "Adet ve Yumurtlama Hesaplama – Cycle Calculator",
     "description": "Adet başlangıç tarihinizi seçerek önceki yumurtlama gününüzü tahmin edin. Takvimde gezinin ve adet sürenizi ayarlayın. Üyelik gerekmez, geçmiş kaydedilmez.",
-    "keywords": ["adet hesaplama", "yumurtlama günü hesaplama", "adet takvimi", "adet süresi", "adet öncesi yumurtlama"]
+    "keywords": [
+      "adet hesaplama",
+      "yumurtlama günü hesaplama",
+      "adet takvimi",
+      "adet süresi",
+      "adet öncesi yumurtlama"
+    ]
   },
   "title": "Adet ve yumurtlama hesaplama",
   "intro": "Adetinizden önce ne zaman yumurtlamış olabileceğinizi görmek için adetinizin ilk gününü seçin.",
@@ -17,15 +23,24 @@
     "close": "Kılavuzu kapat",
     "title": "Takvim nasıl kullanılır?",
     "steps": [
-      { "title": "Adetinizin ilk gününü seçin", "text": "Adet başlangıcınızı belirlemek için tarih cetvelinde bir güne dokunun. Pembe işaretçiyi sürükleyebilir veya oklarla birer gün ileri ya da geri taşıyabilirsiniz. Sürüklemeyi iptal etmek için Esc tuşuna basın." },
-      { "title": "Adet sürenizi ayarlayın", "text": "− ve + düğmeleriyle 1 ile 10 gün arasında bir süre seçin. Bu ayar pembe şeridin uzunluğunu değiştirir, tahmini yumurtlama gününü etkilemez." },
-      { "title": "Takvimdeki işaretleri inceleyin", "text": "Seçtiğiniz tarihi değiştirmeden diğer günleri görmek için cetveli sürükleyin. Kırmızı işaretçi elle taşınamaz. Adet başlangıcından 14 gün önceye denk gelen tahmini yumurtlama gününü gösterir. Kırmızı şerit bu günden önceki beş günü, günün kendisini ve sonraki dört günü kapsar." }
+      {
+        "title": "Adetinizin ilk gününü seçin",
+        "text": "Adet başlangıcınızı belirlemek için tarih cetvelinde bir güne dokunun. Pembe işaretçiyi sürükleyebilir veya oklarla birer gün ileri ya da geri taşıyabilirsiniz. Sürüklemeyi iptal etmek için Esc tuşuna basın."
+      },
+      {
+        "title": "Adet sürenizi ayarlayın",
+        "text": "− ve + düğmeleriyle 1 ile 10 gün arasında bir süre seçin. Bu ayar pembe şeridin uzunluğunu değiştirir, tahmini yumurtlama gününü etkilemez."
+      },
+      {
+        "title": "Takvimdeki işaretleri inceleyin",
+        "text": "Seçtiğiniz tarihi değiştirmeden diğer günleri görmek için cetveli sürükleyin. Kırmızı işaretçi elle taşınamaz. Adet başlangıcından 14 gün önceye denk gelen tahmini yumurtlama gününü gösterir. Kırmızı şerit bu günden önceki beş günü, günün kendisini ve sonraki dört günü kapsar."
+      }
     ],
     "note": "Bu takvim gebelikten korunmak için uygun değildir. Sayfayı yenilediğinizde veya dili değiştirdiğinizde girdiğiniz bilgiler sıfırlanır."
   },
   "calculator": {
     "region": "Adet ayarları ve tahmini tarihler",
-    "noScript": "Tarihleri cihazınızda hesaplamak için JavaScript’i etkinleştirin.",
+    "today": "Bugün",
     "start": "Adet başlangıcı",
     "example": "Örnek",
     "previous": "Önceki gün",
@@ -60,11 +75,26 @@
   "learn": {
     "title": "Sonuçlar ne anlama geliyor?",
     "items": [
-      { "title": "Yumurtlama günü nasıl hesaplanır?", "text": "Cycle Calculator, adetinizin ilk günü olarak seçtiğiniz tarihten 14 takvim günü geriye sayar. Örneğin, adetiniz 15 Aralık’ta başladıysa tahmini yumurtlama gününüz 1 Aralık’tır. Bu hesaplama, bir sonraki döngüde ne zaman yumurtlayacağınızı değil, seçtiğiniz adetten önce ne zaman yumurtlamış olabileceğinizi gösterir." },
-      { "title": "Kırmızı şerit neden 10 günü kapsıyor?", "text": "Takvim, tahmini yumurtlama gününden beş gün önce başlayıp dört gün sonra biten dönemi işaretler. Adetiniz 15 Aralık’ta başladıysa bu dönem 26 Kasım ile 5 Aralık arasındadır. Her iki tarih de bu döneme dahildir. Bu aralık yalnızca takvimdeki gösterim için belirlenir, doğurganlık ölçümlerine dayanmaz. Tüm bu günlerin aynı renkte olması, her gün hamile kalma olasılığınızın aynı olduğu anlamına gelmez." },
-      { "title": "Bu takvimle güvenli günleri belirleyebilir miyim?", "text": "Hayır. Adetleriniz düzenli olsa bile yumurtlama zamanı değişebilir. Yeşil renk yalnızca diğer günleri gösterir. Bu günlerde de hamile kalabilirsiniz. Adet döngünüz düzensizse veya gebelikten korunma yöntemleri hakkında bilgi almak istiyorsanız bir sağlık uzmanına danışın." },
-      { "title": "Adet süresi ile döngü uzunluğu aynı şey mi?", "text": "Adet süresi, kanamanın sürdüğü gün sayısıdır. Döngü uzunluğu ise birbirini izleyen iki adetin ilk günleri arasındaki süredir. Adet başlangıcını 15 Aralık, süresini de 7 gün olarak seçerseniz 15–21 Aralık tarihleri pembe görünür. Adet süresi, tahmini yumurtlama gününü değiştirmez." },
-      { "title": "Girdiğim tarihler kaydediliyor mu?", "text": "Tarihler yalnızca bu sayfanın kullandığı bellekte hesaplanır. Sunucularımıza gönderilmez, bağlantılara eklenmez ve tarayıcınızın depolama alanına kaydedilmez. Sayfayı yenilediğinizde veya dili değiştirdiğinizde girdiğiniz bilgiler silinir. Siteyi barındıran hizmet sağlayıcılar, sayfa yüklenirken standart istek günlüklerini işleyebilir." }
+      {
+        "title": "Yumurtlama günü nasıl hesaplanır?",
+        "text": "Cycle Calculator, adetinizin ilk günü olarak seçtiğiniz tarihten 14 takvim günü geriye sayar. Örneğin, adetiniz 15 Aralık’ta başladıysa tahmini yumurtlama gününüz 1 Aralık’tır. Bu hesaplama, bir sonraki döngüde ne zaman yumurtlayacağınızı değil, seçtiğiniz adetten önce ne zaman yumurtlamış olabileceğinizi gösterir."
+      },
+      {
+        "title": "Kırmızı şerit neden 10 günü kapsıyor?",
+        "text": "Takvim, tahmini yumurtlama gününden beş gün önce başlayıp dört gün sonra biten dönemi işaretler. Adetiniz 15 Aralık’ta başladıysa bu dönem 26 Kasım ile 5 Aralık arasındadır. Her iki tarih de bu döneme dahildir. Bu aralık yalnızca takvimdeki gösterim için belirlenir, doğurganlık ölçümlerine dayanmaz. Tüm bu günlerin aynı renkte olması, her gün hamile kalma olasılığınızın aynı olduğu anlamına gelmez."
+      },
+      {
+        "title": "Bu takvimle güvenli günleri belirleyebilir miyim?",
+        "text": "Hayır. Adetleriniz düzenli olsa bile yumurtlama zamanı değişebilir. Yeşil renk yalnızca diğer günleri gösterir. Bu günlerde de hamile kalabilirsiniz. Adet döngünüz düzensizse veya gebelikten korunma yöntemleri hakkında bilgi almak istiyorsanız bir sağlık uzmanına danışın."
+      },
+      {
+        "title": "Adet süresi ile döngü uzunluğu aynı şey mi?",
+        "text": "Adet süresi, kanamanın sürdüğü gün sayısıdır. Döngü uzunluğu ise birbirini izleyen iki adetin ilk günleri arasındaki süredir. Adet başlangıcını 15 Aralık, süresini de 7 gün olarak seçerseniz 15–21 Aralık tarihleri pembe görünür. Adet süresi, tahmini yumurtlama gününü değiştirmez."
+      },
+      {
+        "title": "Girdiğim tarihler kaydediliyor mu?",
+        "text": "Tarihler yalnızca bu sayfanın kullandığı bellekte hesaplanır. Sunucularımıza gönderilmez, bağlantılara eklenmez ve tarayıcınızın depolama alanına kaydedilmez. Sayfayı yenilediğinizde veya dili değiştirdiğinizde girdiğiniz bilgiler silinir. Siteyi barındıran hizmet sağlayıcılar, sayfa yüklenirken standart istek günlüklerini işleyebilir."
+      }
     ],
     "source": "Yumurtlama zamanının neden değişebildiği hakkında daha fazla bilgi:",
     "reference": "Amerikan Üreme Tıbbı Derneği"

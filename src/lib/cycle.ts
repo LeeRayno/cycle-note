@@ -11,7 +11,7 @@ export const MIN_START = Date.UTC(1000, 0, 1) / DAY_MS;
 export const MAX_START = Date.UTC(9998, 11, 31) / DAY_MS;
 
 export function defaultStart(now = new Date()): Day {
-  return Date.UTC(now.getFullYear(), now.getMonth(), 15) / DAY_MS;
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY_MS;
 }
 
 export function iso(day: Day) {
@@ -43,19 +43,25 @@ export function calendarText(locale: string) {
   const month = (day: Day) => shortMonth.format(day * DAY_MS);
   const yearFirst = monthYear.formatToParts(0)[0].type === "year";
   const monthFirst = shortDate.formatToParts(0)[0].type === "month";
+  // Node, Chromium and WebKit disagree on spaces in unit strings (thin NBSP
+  // vs ASCII, and spaces before CJK day units). Normalize so SSR matches hydrate.
+  const duration = (count: number) => days.format(count)
+    .replace(/\u202F/g, " ")
+    .replace(/(\d)\s+(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])/gu, "$1");
 
   return {
     month,
     dayNumber: number.format,
-    duration: days.format,
+    duration,
     dateText: date,
     rangeText: ({ start, end }: Span) => {
       if (end === start + 1) return date(start);
       const last = end - 1;
       if (parts(start).month !== parts(last).month) return `${date(start)} – ${date(last)}`;
-      // Preserve CJK day suffixes; formatRange may replace them with a numeric slash date.
+      // Build ranges by hand. Intl formatRange inserts thin spaces in Node that
+      // Chromium does not, which breaks hydration for pt/tr/vi and similar locales.
       return monthFirst ? `${date(start)} – ${dayOnly.format(last * DAY_MS)}`
-        : shortDate.formatRange(start * DAY_MS, last * DAY_MS);
+        : `${dayOnly.format(start * DAY_MS)} – ${date(last)}`;
     },
     monthText: ({ start, end }: Span) => {
       const last = end - 1;

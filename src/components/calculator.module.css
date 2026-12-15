@@ -6,7 +6,6 @@
   box-shadow: 0 18px 60px -16px #8d394614, 0 3px 12px #9c3a4b08;
   font-variant-numeric: tabular-nums;
 }
-.placeholder { min-height: 450px; }
 .controls {
   display: flex;
   align-items: center;

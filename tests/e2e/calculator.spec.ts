@@ -25,7 +25,7 @@ async function beginDrag(page: Page, offset = 0) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2026-12-14T00:00:00Z"));
+  await page.clock.setFixedTime(new Date("2026-12-15T00:00:00Z"));
   await page.goto("/zh-CN/");
   await expect(input(page)).toHaveValue("2026-12-15");
 });
@@ -206,7 +206,7 @@ test("dragging the ruler reveals the full cross-year period without editing date
   await page.mouse.down();
   await page.mouse.move(box.x + box.width + 10, band.y - 12, { steps: 6 });
   await page.mouse.up();
-  expect(await scroll()).toBe(0);
+  await expect.poll(scroll).toBe(0);
   await expect(input(page)).toHaveValue("2026-12-31");
   await page.getByLabel("游标后移一天").click();
   await expect(input(page)).toHaveValue("2027-01-01");
@@ -333,12 +333,45 @@ test("edits remain local and are not restored after reload", async ({ page }) =>
   await expect(input(page)).toHaveValue("2026-12-15");
 });
 
-test("device calendar month at a time-zone boundary", async ({ browser }) => {
-  for (const [timezoneId, expected] of [["Asia/Shanghai", "2027-01-15"], ["America/Los_Angeles", "2026-12-15"]]) {
+test("today stays on the device date when changing the period or resetting", async ({ page }) => {
+  const today = page.locator('[aria-current="date"]');
+  const badge = page.locator("fieldset small");
+  await expect(today).toHaveAttribute("data-day", "2026-12-15");
+  await expect(today).toHaveAttribute("aria-label", /今天/);
+  await page.getByLabel("减少经期天数").click();
+  await expect(badge).toHaveText("示例");
+  await input(page).fill("2026-12-29");
+  await expect(badge).toHaveCount(0);
+  await expect(today).toHaveAttribute("data-ovulation", "true");
+  await expect(today).toHaveAttribute("data-day", "2026-12-15");
+  await input(page).fill("2027-03-12");
+  await expect(today).toHaveCount(0);
+  await page.getByRole("button", { name: "恢复默认" }).click();
+  await expect(today).toHaveAttribute("data-active", "true");
+  await expect(badge).toHaveText("示例");
+  await expect(page.getByText(/^7\s*天$/)).toBeVisible();
+});
+
+test("returning after midnight updates today without overwriting a chosen date", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-15T16:00:00Z"));
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(input(page)).toHaveValue("2026-12-16");
+  await input(page).fill("2026-12-10");
+  await page.clock.setFixedTime(new Date("2026-12-16T16:00:00Z"));
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect(page.locator('[aria-current="date"]')).toHaveAttribute("data-day", "2026-12-17");
+  await expect(input(page)).toHaveValue("2026-12-10");
+  await page.getByRole("button", { name: "恢复默认" }).click();
+  await expect(input(page)).toHaveValue("2026-12-17");
+});
+
+test("device calendar day at a time-zone boundary", async ({ browser }) => {
+  for (const [timezoneId, expected] of [["Asia/Shanghai", "2027-01-01"], ["America/Los_Angeles", "2026-12-31"]]) {
     const page = await browser.newPage({ timezoneId });
     await page.clock.setFixedTime(new Date("2026-12-31T16:30:00Z"));
     await page.goto("/zh-CN/");
     await expect(input(page)).toHaveValue(expected);
+    await expect(page.locator('[aria-current="date"]')).toHaveAttribute("data-day", expected);
     await page.close();
   }
 });

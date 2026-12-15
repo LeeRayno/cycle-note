@@ -6,7 +6,13 @@
   "seo": {
     "title": "Calculadora menstrual y de ovulación – Cycle Calculator",
     "description": "Indica cuándo empezó tu periodo para estimar la fecha de ovulación anterior. Consulta el calendario y ajusta la duración del periodo. Sin registro ni historial.",
-    "keywords": ["calculadora menstrual", "calculadora de ovulación", "calendario menstrual", "duración del periodo", "ovulación antes de la menstruación"]
+    "keywords": [
+      "calculadora menstrual",
+      "calculadora de ovulación",
+      "calendario menstrual",
+      "duración del periodo",
+      "ovulación antes de la menstruación"
+    ]
   },
   "title": "Calculadora menstrual y de ovulación",
   "intro": "Elige el primer día de tu periodo para estimar cuándo pudiste ovular antes de esa fecha.",
@@ -17,15 +23,24 @@
     "close": "Cerrar la guía",
     "title": "Cómo usar el calendario",
     "steps": [
-      { "title": "Elige el primer día de tu periodo", "text": "Toca una fecha en la escala para marcar el inicio de tu periodo. También puedes arrastrar el marcador rosa o usar sus flechas para moverlo día a día. Para cancelar el movimiento mientras lo arrastras, pulsa Esc." },
-      { "title": "Indica cuánto dura tu periodo", "text": "Usa − y + para elegir entre 1 y 10 días. Esto solo cambia la franja rosa, no la fecha estimada de ovulación." },
-      { "title": "Interpreta el calendario", "text": "Arrastra la escala para ver otras fechas sin cambiar tu selección. El marcador rojo no se puede mover manualmente. Indica la fecha estimada de ovulación, 14 días antes del inicio de tu periodo. La franja roja abarca los cinco días anteriores a esa fecha, el día señalado y los cuatro días siguientes." }
+      {
+        "title": "Elige el primer día de tu periodo",
+        "text": "Toca una fecha en la escala para marcar el inicio de tu periodo. También puedes arrastrar el marcador rosa o usar sus flechas para moverlo día a día. Para cancelar el movimiento mientras lo arrastras, pulsa Esc."
+      },
+      {
+        "title": "Indica cuánto dura tu periodo",
+        "text": "Usa − y + para elegir entre 1 y 10 días. Esto solo cambia la franja rosa, no la fecha estimada de ovulación."
+      },
+      {
+        "title": "Interpreta el calendario",
+        "text": "Arrastra la escala para ver otras fechas sin cambiar tu selección. El marcador rojo no se puede mover manualmente. Indica la fecha estimada de ovulación, 14 días antes del inicio de tu periodo. La franja roja abarca los cinco días anteriores a esa fecha, el día señalado y los cuatro días siguientes."
+      }
     ],
     "note": "No uses este calendario como método anticonceptivo. Si recargas la página o cambias de idioma, se borrarán los datos que hayas introducido."
   },
   "calculator": {
     "region": "Ajustes del periodo y estimaciones",
-    "noScript": "Activa JavaScript para calcular las fechas en tu dispositivo.",
+    "today": "Hoy",
     "start": "Inicio del periodo",
     "example": "Ej.",
     "previous": "Día anterior",
@@ -60,11 +75,26 @@
   "learn": {
     "title": "Cómo interpretar los resultados",
     "items": [
-      { "title": "¿Cómo se calcula la fecha de ovulación?", "text": "Cycle Calculator cuenta 14 días naturales hacia atrás desde el primer día del periodo que elijas. Por ejemplo, si tu periodo empezó el 15 de diciembre, la fecha estimada de ovulación es el 1 de diciembre. La calculadora estima cuándo pudiste ovular antes de ese periodo, no cuándo ovularás en el próximo ciclo." },
-      { "title": "¿Por qué la franja roja abarca 10 días?", "text": "El calendario resalta desde cinco días antes de la fecha estimada de ovulación hasta cuatro días después. En el ejemplo del 15 de diciembre, la franja va del 26 de noviembre al 5 de diciembre. Es solo una forma de mostrar las fechas, no una medición de tus días fértiles. No significa que seas fértil los diez días ni que tu fertilidad sea la misma cada día." },
-      { "title": "¿Puede el calendario indicar qué días son seguros?", "text": "No. La fecha de ovulación puede variar aunque tus periodos sean regulares. El verde solo indica otras fechas, no que el riesgo de embarazo sea nulo. Si tus ciclos son irregulares o necesitas orientación sobre anticonceptivos, consulta a un profesional de la salud." },
-      { "title": "¿Es lo mismo la duración del periodo que la del ciclo?", "text": "La duración del periodo es el número de días que sangras. La duración del ciclo es el tiempo que transcurre entre el primer día de un periodo y el primero del siguiente. Si eliges un periodo de siete días que empieza el 15 de diciembre, se marcan en rosa los días del 15 al 21 de diciembre. La fecha estimada de ovulación no cambia." },
-      { "title": "¿Qué ocurre con mis fechas?", "text": "Las fechas se calculan en la memoria de esta página. No se envían a nuestros servidores, no se incluyen en enlaces ni se guardan en el navegador. Si recargas la página o cambias de idioma, se borran los datos que hayas introducido. Al mostrarte el sitio, los proveedores de alojamiento web pueden procesar los registros habituales de las solicitudes de acceso." }
+      {
+        "title": "¿Cómo se calcula la fecha de ovulación?",
+        "text": "Cycle Calculator cuenta 14 días naturales hacia atrás desde el primer día del periodo que elijas. Por ejemplo, si tu periodo empezó el 15 de diciembre, la fecha estimada de ovulación es el 1 de diciembre. La calculadora estima cuándo pudiste ovular antes de ese periodo, no cuándo ovularás en el próximo ciclo."
+      },
+      {
+        "title": "¿Por qué la franja roja abarca 10 días?",
+        "text": "El calendario resalta desde cinco días antes de la fecha estimada de ovulación hasta cuatro días después. En el ejemplo del 15 de diciembre, la franja va del 26 de noviembre al 5 de diciembre. Es solo una forma de mostrar las fechas, no una medición de tus días fértiles. No significa que seas fértil los diez días ni que tu fertilidad sea la misma cada día."
+      },
+      {
+        "title": "¿Puede el calendario indicar qué días son seguros?",
+        "text": "No. La fecha de ovulación puede variar aunque tus periodos sean regulares. El verde solo indica otras fechas, no que el riesgo de embarazo sea nulo. Si tus ciclos son irregulares o necesitas orientación sobre anticonceptivos, consulta a un profesional de la salud."
+      },
+      {
+        "title": "¿Es lo mismo la duración del periodo que la del ciclo?",
+        "text": "La duración del periodo es el número de días que sangras. La duración del ciclo es el tiempo que transcurre entre el primer día de un periodo y el primero del siguiente. Si eliges un periodo de siete días que empieza el 15 de diciembre, se marcan en rosa los días del 15 al 21 de diciembre. La fecha estimada de ovulación no cambia."
+      },
+      {
+        "title": "¿Qué ocurre con mis fechas?",
+        "text": "Las fechas se calculan en la memoria de esta página. No se envían a nuestros servidores, no se incluyen en enlaces ni se guardan en el navegador. Si recargas la página o cambias de idioma, se borran los datos que hayas introducido. Al mostrarte el sitio, los proveedores de alojamiento web pueden procesar los registros habituales de las solicitudes de acceso."
+      }
     ],
     "source": "Más información sobre cómo puede variar la fecha de ovulación:",
     "reference": "American Society for Reproductive Medicine"

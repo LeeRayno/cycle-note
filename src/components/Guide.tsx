@@ -12,7 +12,9 @@ export function LanguagePicker({ path, label, children }: {
   return (
     <label className="language">
       <Globe2 size={16} />
-      <select aria-label={label} value={path} onChange={event => location.assign(event.target.value)}>
+      {/* Uncontrolled: a controlled value can wipe a pre-hydration selectOption. */}
+      <select aria-label={label} key={path} defaultValue={path}
+        onChange={event => location.assign(event.target.value)}>
         {children}
       </select>
       <ChevronDown size={14} />

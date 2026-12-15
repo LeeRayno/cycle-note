@@ -6,7 +6,13 @@
   "seo": {
     "title": "Perioden- und Eisprungrechner – Cycle Calculator",
     "description": "Schätze anhand des Periodenbeginns, wann dein Eisprung war. Blättere im Kalender und passe die Blutungsdauer an. Kein Konto nötig, kein Verlauf gespeichert.",
-    "keywords": ["Periodenrechner", "Eisprungrechner", "Menstruationskalender", "Dauer der Periode", "Eisprung vor der Periode"]
+    "keywords": [
+      "Periodenrechner",
+      "Eisprungrechner",
+      "Menstruationskalender",
+      "Dauer der Periode",
+      "Eisprung vor der Periode"
+    ]
   },
   "title": "Perioden- und Eisprungrechner",
   "intro": "Wähle den ersten Tag deiner Periode aus. Der Rechner schätzt, wann der Eisprung davor war.",
@@ -17,15 +23,24 @@
     "close": "Anleitung schließen",
     "title": "So verwendest du den Kalender",
     "steps": [
-      { "title": "Wähle den ersten Tag deiner Periode", "text": "Tippe auf ein Datum auf der Skala, um den Beginn deiner Periode festzulegen. Du kannst auch die rosa Markierung ziehen oder sie mit den Pfeilen um jeweils einen Tag verschieben. Mit Esc brichst du das Ziehen ab." },
-      { "title": "Stelle die Dauer deiner Periode ein", "text": "Wähle mit − und + eine Dauer von 1 bis 10 Tagen. Dadurch ändert sich die Länge des rosa Balkens, nicht aber der geschätzte Eisprungtermin." },
-      { "title": "Lies den Kalender ab", "text": "Verschiebe die Skala, um andere Tage anzusehen, ohne deine Auswahl zu ändern. Die rote Markierung lässt sich nicht verschieben. Sie zeigt den geschätzten Eisprung 14 Tage vor Beginn deiner Periode an. Der rote Balken umfasst die fünf Tage davor, den geschätzten Eisprungtag selbst und die vier Tage danach." }
+      {
+        "title": "Wähle den ersten Tag deiner Periode",
+        "text": "Tippe auf ein Datum auf der Skala, um den Beginn deiner Periode festzulegen. Du kannst auch die rosa Markierung ziehen oder sie mit den Pfeilen um jeweils einen Tag verschieben. Mit Esc brichst du das Ziehen ab."
+      },
+      {
+        "title": "Stelle die Dauer deiner Periode ein",
+        "text": "Wähle mit − und + eine Dauer von 1 bis 10 Tagen. Dadurch ändert sich die Länge des rosa Balkens, nicht aber der geschätzte Eisprungtermin."
+      },
+      {
+        "title": "Lies den Kalender ab",
+        "text": "Verschiebe die Skala, um andere Tage anzusehen, ohne deine Auswahl zu ändern. Die rote Markierung lässt sich nicht verschieben. Sie zeigt den geschätzten Eisprung 14 Tage vor Beginn deiner Periode an. Der rote Balken umfasst die fünf Tage davor, den geschätzten Eisprungtag selbst und die vier Tage danach."
+      }
     ],
     "note": "Der Kalender eignet sich nicht zur Verhütung. Wenn du die Seite neu lädst oder die Sprache wechselst, werden deine Eingaben zurückgesetzt."
   },
   "calculator": {
     "region": "Angaben zur Periode und geschätzte Termine",
-    "noScript": "Aktiviere JavaScript, um die Termine auf deinem Gerät zu berechnen.",
+    "today": "Heute",
     "start": "Regelbeginn",
     "example": "Beispiel",
     "previous": "Vorheriger Tag",
@@ -60,11 +75,26 @@
   "learn": {
     "title": "Was bedeuten die Ergebnisse?",
     "items": [
-      { "title": "Wie wird der Eisprung berechnet?", "text": "Cycle Calculator zählt vom gewählten ersten Tag deiner Periode 14 Kalendertage zurück. Hat deine Periode zum Beispiel am 15. Dezember begonnen, ist der 1. Dezember der geschätzte Eisprungtag. Der Rechner schätzt also, wann der Eisprung vor dieser Periode war. Er sagt den Eisprung im nächsten Zyklus nicht voraus." },
-      { "title": "Warum umfasst der rote Balken 10 Tage?", "text": "Die rote Markierung beginnt fünf Tage vor dem geschätzten Eisprung und endet vier Tage danach. Bei einem Periodenbeginn am 15. Dezember reicht sie vom 26. November bis einschließlich 5. Dezember. Diese Zeitspanne ist eine Vorgabe für die Anzeige. Der Kalender misst nicht, wann du tatsächlich fruchtbar bist. Die Markierung bedeutet auch nicht, dass du an allen zehn Tagen gleich fruchtbar bist." },
-      { "title": "Kann der Kalender sichere Tage anzeigen?", "text": "Nein. Auch bei einem regelmäßigen Zyklus kann sich der Eisprung verschieben. Grün kennzeichnet lediglich die übrigen Tage. Auch an diesen Tagen kannst du schwanger werden. Wenn dein Zyklus unregelmäßig ist oder du Fragen zur Verhütung hast, lass dich von einer medizinischen Fachkraft beraten." },
-      { "title": "Sind Periodendauer und Zykluslänge dasselbe?", "text": "Die Periodendauer gibt an, an wie vielen Tagen du blutest. Die Zykluslänge ist der Abstand zwischen den ersten Tagen zweier aufeinanderfolgender Perioden. Wenn du als Beginn den 15. Dezember und als Dauer sieben Tage wählst, sind die Tage vom 15. bis 21. Dezember rosa markiert. Der geschätzte Eisprungtag ändert sich dadurch nicht." },
-      { "title": "Was passiert mit meinen Datumsangaben?", "text": "Die Berechnung erfolgt nur im Arbeitsspeicher dieser Seite. Deine Datumsangaben werden weder an unsere Server gesendet noch in Links eingefügt oder im Browserspeicher abgelegt. Wenn du die Seite neu lädst oder die Sprache wechselst, werden deine Eingaben gelöscht. Beim Aufruf der Website können Hostinganbieter die üblichen Protokolle der Seitenanfragen verarbeiten." }
+      {
+        "title": "Wie wird der Eisprung berechnet?",
+        "text": "Cycle Calculator zählt vom gewählten ersten Tag deiner Periode 14 Kalendertage zurück. Hat deine Periode zum Beispiel am 15. Dezember begonnen, ist der 1. Dezember der geschätzte Eisprungtag. Der Rechner schätzt also, wann der Eisprung vor dieser Periode war. Er sagt den Eisprung im nächsten Zyklus nicht voraus."
+      },
+      {
+        "title": "Warum umfasst der rote Balken 10 Tage?",
+        "text": "Die rote Markierung beginnt fünf Tage vor dem geschätzten Eisprung und endet vier Tage danach. Bei einem Periodenbeginn am 15. Dezember reicht sie vom 26. November bis einschließlich 5. Dezember. Diese Zeitspanne ist eine Vorgabe für die Anzeige. Der Kalender misst nicht, wann du tatsächlich fruchtbar bist. Die Markierung bedeutet auch nicht, dass du an allen zehn Tagen gleich fruchtbar bist."
+      },
+      {
+        "title": "Kann der Kalender sichere Tage anzeigen?",
+        "text": "Nein. Auch bei einem regelmäßigen Zyklus kann sich der Eisprung verschieben. Grün kennzeichnet lediglich die übrigen Tage. Auch an diesen Tagen kannst du schwanger werden. Wenn dein Zyklus unregelmäßig ist oder du Fragen zur Verhütung hast, lass dich von einer medizinischen Fachkraft beraten."
+      },
+      {
+        "title": "Sind Periodendauer und Zykluslänge dasselbe?",
+        "text": "Die Periodendauer gibt an, an wie vielen Tagen du blutest. Die Zykluslänge ist der Abstand zwischen den ersten Tagen zweier aufeinanderfolgender Perioden. Wenn du als Beginn den 15. Dezember und als Dauer sieben Tage wählst, sind die Tage vom 15. bis 21. Dezember rosa markiert. Der geschätzte Eisprungtag ändert sich dadurch nicht."
+      },
+      {
+        "title": "Was passiert mit meinen Datumsangaben?",
+        "text": "Die Berechnung erfolgt nur im Arbeitsspeicher dieser Seite. Deine Datumsangaben werden weder an unsere Server gesendet noch in Links eingefügt oder im Browserspeicher abgelegt. Wenn du die Seite neu lädst oder die Sprache wechselst, werden deine Eingaben gelöscht. Beim Aufruf der Website können Hostinganbieter die üblichen Protokolle der Seitenanfragen verarbeiten."
+      }
     ],
     "source": "Mehr dazu, warum der Zeitpunkt des Eisprungs schwanken kann:",
     "reference": "Amerikanische Gesellschaft für Reproduktionsmedizin"

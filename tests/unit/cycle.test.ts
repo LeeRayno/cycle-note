@@ -7,8 +7,12 @@ const start = day("2026-12-15");
 const { monthText, rangeText } = calendarText("zh-CN");
 
 describe("calendar", () => {
-  it("defaults to the local 15th and makes a single seven-day band", () => {
-    expect(defaultStart(new Date(2026, 11, 14))).toBe(start);
+  it("defaults to the local calendar day", () => {
+    expect(iso(defaultStart(new Date(2026, 11, 14, 0, 1)))).toBe("2026-12-14");
+    expect(iso(defaultStart(new Date(2028, 1, 29, 23, 59)))).toBe("2028-02-29");
+  });
+
+  it("makes a single seven-day band for the FAQ example", () => {
     const c = calculate(start, 7);
     expect(iso(c.ovulation)).toBe("2026-12-01");
     expect(c.bands.map(({ phase, start, end }) => [phase, iso(start), iso(end - 1)])).toEqual([
